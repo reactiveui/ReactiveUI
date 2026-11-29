@@ -8,7 +8,7 @@
     <SplatVersion>22.0.1</SplatVersion>
     <PrimitivesVersion>10.2.3</PrimitivesVersion>
     <BindingVersion>12.1.0</BindingVersion>
-    <TUnitVersion>1.87.12</TUnitVersion>
+    <TUnitVersion>1.88.1</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
     <RoslynCommonAnalyzersVersion>5.2.0</RoslynCommonAnalyzersVersion>
