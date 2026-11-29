@@ -100,6 +100,35 @@ public class ReactiveUserControlTest
         await Assert.That(control.ViewModel).IsNull(); // Handle not created yet
     }
 
+    /// <summary>Tests that Dispose releases the control.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task Dispose_ReleasesControl()
+    {
+        var control = new ReactiveUserControl<TestViewModel>();
+
+        control.Dispose();
+
+        await Assert.That(control.IsDisposed).IsTrue();
+    }
+
+    /// <summary>Tests that disposing without managed resources, as a finalizer does, completes without throwing.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task Dispose_WithoutManagedResources_DoesNotThrow()
+    {
+        using var control = new FinalizerDisposeControl();
+
+        await Assert.That(control.DisposeUnmanagedOnly).ThrowsNothing();
+    }
+
+    /// <summary>Exposes the finalizer path of <see cref="ReactiveUserControl{TViewModel}.Dispose(bool)"/>.</summary>
+    private sealed class FinalizerDisposeControl : ReactiveUserControl<TestViewModel>
+    {
+        /// <summary>Runs the dispose path a finalizer takes.</summary>
+        public void DisposeUnmanagedOnly() => Dispose(false);
+    }
+
     /// <summary>Test view model for testing.</summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Minor Code Smell", "SST1436:Classes should not be empty", Justification = "Marker type for tests.")]
     private sealed class TestViewModel;
