@@ -22,6 +22,15 @@
     <Compile Remove="**\*.cs"/>
     <None Include="**\*.cs"/>
     <Compile Include="API\**\*.cs"/>
+    <Compile Include="ListNotifications\**\*.cs"/>
+    <PackageReference Include="CsCheck"/>
+  </ItemGroup>
+
+  <ItemGroup Condition="!$(TargetFramework.Contains('-windows'))">
+    <!-- Both sinks only use managed notification types and can run without Windows Forms. -->
+    <Using Include="ReactiveUI.Winforms"/>
+    <Compile Include="..\..\ReactiveUI.Winforms\ObservableCollectionChangedToListChangedExtensions.cs" Link="ListNotifications\ObservableCollectionChangedToListChangedExtensions.cs"/>
+    <Compile Include="..\..\Shared\Platform\CombineLatestSink.cs" Link="ListNotifications\CombineLatestSink.cs"/>
   </ItemGroup>
 
 

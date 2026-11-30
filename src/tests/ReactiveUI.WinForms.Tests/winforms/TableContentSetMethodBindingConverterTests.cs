@@ -10,7 +10,7 @@ namespace ReactiveUI.WinForms.Tests.Winforms;
 /// <summary>Tests for TableContentSetMethodBindingConverter.</summary>
 [NotInParallel]
 [TestExecutor<WinFormsTestExecutor>]
-public class TableContentSetMethodBindingConverterTests
+public partial class TableContentSetMethodBindingConverterTests
 {
     /// <summary>The affinity returned for an enumerable bound to a table layout control collection.</summary>
     private const int EnumerableControlAffinity = 10;

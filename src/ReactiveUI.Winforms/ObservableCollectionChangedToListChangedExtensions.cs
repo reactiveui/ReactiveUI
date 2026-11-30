@@ -25,23 +25,31 @@ internal static class ObservableCollectionChangedToListChangedExtensions
         {
             switch (ea.Action)
             {
-                case NotifyCollectionChangedAction.Reset:
-                    {
-                        yield return new(ListChangedType.Reset, -1);
-                        break;
-                    }
-
-                case NotifyCollectionChangedAction.Replace:
+                case NotifyCollectionChangedAction.Replace
+                    when ea.NewStartingIndex >= 0 && ea.NewItems is { Count: 1 } && ea.OldItems is { Count: 1 }:
                     {
                         yield return new(ListChangedType.ItemChanged, ea.NewStartingIndex);
                         break;
                     }
 
+                case NotifyCollectionChangedAction.Move when ea.OldStartingIndex >= 0 && ea.NewItems is { Count: 1 }:
+                    {
+                        yield return new(ListChangedType.ItemMoved, ea.NewStartingIndex, ea.OldStartingIndex);
+                        break;
+                    }
+
+                case NotifyCollectionChangedAction.Reset or NotifyCollectionChangedAction.Replace or NotifyCollectionChangedAction.Move:
+                    {
+                        // ListChanged has no single item event for a range move or replacement.
+                        yield return new(ListChangedType.Reset, -1);
+                        break;
+                    }
+
                 case NotifyCollectionChangedAction.Remove when ea.OldItems is not null:
                     {
-                        foreach (var index in Enumerable.Range(ea.OldStartingIndex, ea.OldItems.Count))
+                        foreach (var change in TranslateRange(ListChangedType.ItemDeleted, ea.OldStartingIndex, ea.OldItems.Count))
                         {
-                            yield return new(ListChangedType.ItemDeleted, index);
+                            yield return change;
                         }
 
                         break;
@@ -49,21 +57,11 @@ internal static class ObservableCollectionChangedToListChangedExtensions
 
                 case NotifyCollectionChangedAction.Add when ea.NewItems is not null:
                     {
-                        foreach (var index in Enumerable.Range(ea.NewStartingIndex, ea.NewItems.Count))
+                        foreach (var change in TranslateRange(ListChangedType.ItemAdded, ea.NewStartingIndex, ea.NewItems.Count))
                         {
-                            yield return new(ListChangedType.ItemAdded, index);
+                            yield return change;
                         }
 
-                        break;
-                    }
-
-                case NotifyCollectionChangedAction.Move:
-                    {
-                        // https://msdn.microsoft.com/en-us/library/acskc6xz(v=vs.110).aspx
-                        yield return new(
-                            ListChangedType.ItemMoved,
-                            ea.NewStartingIndex,
-                            ea.OldStartingIndex);
                         break;
                     }
 
@@ -73,6 +71,32 @@ internal static class ObservableCollectionChangedToListChangedExtensions
                         break;
                     }
             }
+        }
+    }
+
+    /// <summary>Converts a contiguous range to item notifications when its starting index is known.</summary>
+    /// <param name="type">Whether the items were added or deleted.</param>
+    /// <param name="start">The first affected index, or -1 if unknown.</param>
+    /// <param name="count">The number of affected items.</param>
+    /// <returns>The item notifications, or a refresh when the range cannot be located.</returns>
+    private static IEnumerable<ListChangedEventArgs> TranslateRange(ListChangedType type, int start, int count)
+    {
+        if (count == 0)
+        {
+            yield break;
+        }
+
+        if (start < 0)
+        {
+            yield return new(ListChangedType.Reset, -1);
+            yield break;
+        }
+
+        // Each deletion shifts the next item in the removed range into the same index.
+        var step = type == ListChangedType.ItemDeleted ? 0 : 1;
+        for (var i = 0; i < count; i++)
+        {
+            yield return new(type, start + (step * i));
         }
     }
 }
