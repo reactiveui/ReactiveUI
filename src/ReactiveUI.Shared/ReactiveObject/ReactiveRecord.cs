@@ -46,6 +46,21 @@ public abstract record ReactiveRecord : IReactiveNotifyPropertyChanged<IReactive
     /// <summary>Stores the exception observable.</summary>
     private IObservable<Exception>? _thrownExceptions;
 
+    /// <summary>Initializes a new instance of the <see cref="ReactiveRecord"/> class.</summary>
+    protected ReactiveRecord()
+    {
+    }
+
+    /// <summary>Initializes a new instance of the <see cref="ReactiveRecord"/> class as a copy of another record.</summary>
+    /// <param name="original">The record being copied, for example by a <c>with</c> expression.</param>
+    protected ReactiveRecord(ReactiveRecord original)
+    {
+        // Handlers, subscription flags and cached observables are deliberately not copied: they are bound to the
+        // original's notification state, so a copy that inherited them would skip subscribing to its own state
+        // and would deliver the original's changes to its listeners.
+        ArgumentExceptionHelper.ThrowIfNull(original);
+    }
+
     /// <inheritdoc/>
     public event PropertyChangingEventHandler? PropertyChanging
     {
