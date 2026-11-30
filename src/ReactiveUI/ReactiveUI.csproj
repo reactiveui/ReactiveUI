@@ -107,11 +107,8 @@
     <InternalsVisibleTo Include="ReactiveUI.NonParallel.Tests"/>
     <InternalsVisibleTo Include="ReactiveUI.Wpf.Tests"/>
     <InternalsVisibleTo Include="ReactiveUI.WinForms.Tests"/>
-    <InternalsVisibleTo Include="ReactiveUI.Uno"/>
-    <InternalsVisibleTo Include="ReactiveUI.Uno.WinUI"/>
     <InternalsVisibleTo Include="ReactiveUI.Builder.Tests"/>
     <InternalsVisibleTo Include="ReactiveUI.AOT.Tests"/>
     <InternalsVisibleTo Include="ReactiveUI.Maui.Tests"/>
-    <InternalsVisibleTo Include="ReactiveUI.Avalonia"/>
   </ItemGroup>
 </Project>
