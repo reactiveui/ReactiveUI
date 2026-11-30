@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck"/>
     <PackageReference Include="Microsoft.Reactive.Testing"/>
   </ItemGroup>
 
