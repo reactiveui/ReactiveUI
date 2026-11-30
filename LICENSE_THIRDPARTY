@@ -1,0 +1,14 @@
+Third-party notices for ReactiveUI
+
+ReactiveUI is licensed under the MIT License in the LICENSE file. This file
+lists the third-party libraries bundled with the examples.
+
+-------------------------------------------------------------------------------
+
+Web libraries in the examples
+
+The Blazor Server example bundles Bootstrap under
+src/examples/ReactiveUI.Builder.BlazorServer/wwwroot/lib/bootstrap/. The
+folder keeps Bootstrap's own license file and copyright notice.
+
+    Bootstrap                      MIT License, Copyright (c) The Bootstrap Authors
