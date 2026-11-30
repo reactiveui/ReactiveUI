@@ -5,6 +5,10 @@
 
 using CsCheck;
 
+#if REACTIVE_SHIM
+using ReactiveUI.Internal;
+#endif
+
 namespace ReactiveUI.Tests.Utilities;
 
 /// <summary>Property-based tests for <see cref="TaskObservable{T}" /> and <see cref="StartWithObservable{T}" />.</summary>
