@@ -5,9 +5,9 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Shared Version Variables">
-    <SplatVersion>22.0.1</SplatVersion>
-    <PrimitivesVersion>10.2.3</PrimitivesVersion>
-    <BindingVersion>12.1.0</BindingVersion>
+    <SplatVersion>22.1.0</SplatVersion>
+    <PrimitivesVersion>10.4.0</PrimitivesVersion>
+    <BindingVersion>12.2.0</BindingVersion>
     <TUnitVersion>1.88.3</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
@@ -71,7 +71,7 @@
   </ItemGroup>
 
   <ItemGroup Label="ReactiveUI Source Generators">
-    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.1.0"/>
+    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0"/>
   </ItemGroup>
 
   <ItemGroup Label="Rx Ecosystem">
