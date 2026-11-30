@@ -472,6 +472,9 @@ public partial class SuspensionHostExtensionsAotTests
         /// <summary>Gets or sets a value indicating whether LoadState should throw.</summary>
         public bool ShouldThrowOnLoad { get; set; }
 
+        /// <summary>Gets or sets the alternative result of a save operation.</summary>
+        public Func<IObservable<RxVoid>>? SaveResult { get; set; }
+
         /// <summary>Gets or sets the state returned by LoadState.</summary>
         public T? StateToLoad { get; set; }
 
@@ -515,7 +518,7 @@ public partial class SuspensionHostExtensionsAotTests
                 LastSavedState = typedState;
             }
 
-            return Signal.Emit(RxVoid.Default, Sequencer.Immediate);
+            return SaveResult?.Invoke() ?? Signal.Emit(RxVoid.Default, Sequencer.Immediate);
         }
     }
 }
