@@ -6,7 +6,7 @@
 namespace ReactiveUI.Tests.Mixins;
 
 /// <summary>Tests for SwitchSubscribeMixins extension methods that handle switching between observables.</summary>
-public class SwitchSubscribeMixinTests
+public partial class SwitchSubscribeMixinTests
 {
     /// <summary>The multiplier used to double values in the tests.</summary>
     private const int DoubleMultiplier = 2;

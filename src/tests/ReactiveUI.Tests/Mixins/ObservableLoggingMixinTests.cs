@@ -13,7 +13,7 @@ namespace ReactiveUI.Tests.Mixins;
 /// <summary>Tests for the <see cref="ObservableLoggingMixins" /> class. These tests verify the logging functionality for Observables.</summary>
 [NotInParallel]
 [TestExecutor<LoggingRegistrationExecutor>]
-public class ObservableLoggingMixinTests
+public partial class ObservableLoggingMixinTests
 {
     /// <summary>The message value logged during the tests.</summary>
     private const string TestMessage = "Test";
