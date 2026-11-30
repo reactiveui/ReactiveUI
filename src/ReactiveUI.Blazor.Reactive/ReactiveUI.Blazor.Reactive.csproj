@@ -28,5 +28,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ReactiveUI.Reactive\ReactiveUI.Reactive.csproj"/>
+    <InternalsVisibleTo Include="ReactiveUI.Blazor.Tests.Reactive"/>
   </ItemGroup>
 </Project>

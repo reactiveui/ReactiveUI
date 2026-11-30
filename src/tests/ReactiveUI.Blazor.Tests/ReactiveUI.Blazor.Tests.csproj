@@ -25,6 +25,7 @@
     <!-- Concrete DI container (BuildServiceProvider) for the Blazor test host. The DependencyInjection.Abstractions
          that Microsoft.AspNetCore.Components brings in transitively does not include the container implementation. -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
+    <PackageReference Include="CsCheck"/>
   </ItemGroup>
 
   <ItemGroup>

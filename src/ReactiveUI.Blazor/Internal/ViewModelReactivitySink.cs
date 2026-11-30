@@ -106,12 +106,14 @@ internal sealed class ViewModelReactivitySink<T> : IDisposable
         }
 
         var viewModel = _getCurrentViewModel();
+
+        // Clearing the view model must detach its handler even though it does not request a render.
+        SwapViewModel(viewModel);
         if (viewModel is null)
         {
             return;
         }
 
-        SwapViewModel(viewModel);
         _stateHasChanged();
     }
 
