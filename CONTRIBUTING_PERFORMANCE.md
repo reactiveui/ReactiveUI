@@ -4,14 +4,14 @@ This document is ReactiveUI's hot-path engineering rule book: the
 allocation, async, type-design, and API-shape standards that production
 code under `src/ReactiveUI/` (and the platform extension libraries) is
 held to. It is the performance-focused companion to
-[`agent.md`](agent.md) and the website contribution guide linked from
+[`AGENTS.md`](AGENTS.md) and the website contribution guide linked from
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 When guidance overlaps:
 
-- **`agent.md` wins** for build/test commands, repository layout, the
+- **`AGENTS.md` wins** for build/test commands, repository layout, the
   SLNX/MTP/TUnit toolchain, and the AOT guidance (do not duplicate the
-  AOT section here — see `agent.md` § *AOT Guidance*).
+  AOT section here — see `AGENTS.md` § *AOT Guidance*).
 - **This document wins** for hot-path detail: allocation discipline,
   the System.Reactive boundary, async rules, type design, and the
   perf-driven API-shape rules.
@@ -108,7 +108,7 @@ paths through `System.Reactive.Linq.Observable`.
   setup, configuration, sample/doc code) and at the public API edge
   where we deliberately return composable `IObservable<T>`.
 - **`IScheduler` is the scheduling abstraction — pass it through.**
-  Prefer `RxSchedulers` (AOT-friendly) over `RxApp` per `agent.md`;
+  Prefer `RxSchedulers` (AOT-friendly) over `RxApp` per `AGENTS.md`;
   never bake a scheduler default into a hot path that should accept one.
 
 ---
@@ -180,7 +180,7 @@ What still applies:
   value that is then discarded or only used on a failure branch — build
   the message lazily, on the throw path.
 - **`nameof(...)` over string literals** for member references (already
-  required by `agent.md`).
+  required by `AGENTS.md`).
 - **`StringComparer.Ordinal` / `StringComparison.Ordinal`** for
   identifier, type-name, and property-name comparisons and for the
   dictionaries/sets keyed on them. Culture-aware comparison is both
@@ -317,7 +317,7 @@ interaction handlers, async bindings — the pipeline is async end to end.
   `ArgumentNullException.ThrowIfNull(x)` and
   `[CallerArgumentExpression]`-based helpers over hand-written
   `if (x is null) throw …`; call sites pass only the value, never
-  `nameof(x)`. (Matches the `agent.md` zero-pragma `ThrowIfNull` example.)
+  `nameof(x)`. (Matches the `AGENTS.md` zero-pragma `ThrowIfNull` example.)
 - **`SearchValues<T>` for repeated multi-character searches.** Cache as
   `private static readonly SearchValues<char>` and pass to
   `IndexOfAny` / `IndexOfAnyExcept` — faster than `IndexOfAny([...])`
@@ -342,7 +342,7 @@ perf and correctness issues.
 - **Fix the code, don't silence the rule.** Almost every analyzer hit has
   a structural fix — pull out a helper, invert a guard, change a return
   type, restructure a throw. That is preferable to suppression.
-- **Zero-pragma policy (see `agent.md`).** No `#pragma warning disable`
+- **Zero-pragma policy (see `AGENTS.md`).** No `#pragma warning disable`
   in production code. StyleCop (`SA****`) warnings must be *fixed*, never
   suppressed.
 - **`[SuppressMessage]` is a last resort and requires justification.**
@@ -408,7 +408,7 @@ Refs #1234
 ## Tests & benchmarks
 
 - **TUnit + Microsoft Testing Platform** under `src/tests/` (see
-  `agent.md` for commands). Treat tests as documentation — names and
+  `AGENTS.md` for commands). Treat tests as documentation — names and
   asserts communicate the contract. Prefer real implementations over
   mocks in integration tests.
 - **Test allocation rules are relaxed.** `foreach`, `System.Linq`, and

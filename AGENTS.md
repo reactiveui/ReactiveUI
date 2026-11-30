@@ -1,8 +1,8 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file is the single source of truth for AI/agent assistance in this repository (Claude Code, GitHub Copilot, and other coding agents). It consolidates build/test commands, architecture context, coding standards, and AOT guidance.
 
-If there is any conflict between other agent instruction files and this file, follow **CLAUDE.md**.
+If there is any conflict between other agent instruction files and this file, follow **AGENTS.md**.
 
 ---
 
@@ -148,7 +148,7 @@ TUnit flags reference: [https://tunit.dev/docs/reference/command-line-flags](htt
 * `src/global.json` — sets `"Microsoft.Testing.Platform"` runner
 * `src/testconfig.json` — test execution settings (parallel false, coverage format, etc.)
 * `src/Directory.Build.props` — repository-wide build configuration (incl. `TestingPlatformDotnetTestSupport`)
-* `.github/copilot-instructions.md` — may exist, but should defer to this `agent.md`
+* `.github/copilot-instructions.md` — may exist, but should defer to this `AGENTS.md`
 
 ---
 
