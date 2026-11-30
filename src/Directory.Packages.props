@@ -86,6 +86,7 @@
   <ItemGroup Label="Testing">
     <PackageVersion Include="TUnit" Version="$(TUnitVersion)"/>
     <PackageVersion Include="TUnit.Core" Version="$(TUnitVersion)"/>
+    <PackageVersion Include="CsCheck" Version="5.0.2"/>
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0"/>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
     <PackageVersion Include="Microsoft.Reactive.Testing" Version="7.0.0"/>

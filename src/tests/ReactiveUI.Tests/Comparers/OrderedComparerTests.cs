@@ -8,7 +8,7 @@ using System.Diagnostics;
 namespace ReactiveUI.Tests.Comparers;
 
 /// <summary>Tests for the <see cref="OrderedComparer{T}" /> functionality.</summary>
-public class OrderedComparerTests
+public partial class OrderedComparerTests
 {
     /// <summary>The salary shared by Alice, Carol, and Xavier used to exercise tie-breaking by name.</summary>
     private const int TiedSalary = 100;

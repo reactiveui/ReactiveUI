@@ -12,6 +12,9 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck"/>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ReactiveUI.Test.Utilities\ReactiveUI.Test.Utilities.csproj"/>
     <ProjectReference Include="..\..\ReactiveUI\ReactiveUI.csproj"/>
     <ProjectReference Include="..\..\ReactiveUI.Unsafe\ReactiveUI.Unsafe.csproj"/>
