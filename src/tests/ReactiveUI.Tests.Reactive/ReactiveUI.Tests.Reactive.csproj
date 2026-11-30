@@ -15,6 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck"/>
     <PackageReference Include="Microsoft.Reactive.Testing"/>
   </ItemGroup>
 
@@ -25,6 +26,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\IndexNormalizer.cs" Link="Platforms\Apple\IndexNormalizer.cs"/>
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\Update.cs" Link="Platforms\Apple\Update.cs"/>
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\UpdateType.cs" Link="Platforms\Apple\UpdateType.cs"/>
     <Compile Include="..\ReactiveUI.Tests\**\*.cs" Exclude="..\ReactiveUI.Tests\obj\**\*.cs;..\ReactiveUI.Tests\bin\**\*.cs" Link="ReactiveUI.Tests\%(RecursiveDir)%(Filename)%(Extension)"/>
     <Compile Include="..\ReactiveUI.Test.Utilities\**\*.cs" Exclude="..\ReactiveUI.Test.Utilities\obj\**\*.cs;..\ReactiveUI.Test.Utilities\bin\**\*.cs" Link="ReactiveUI.Test.Utilities\%(RecursiveDir)%(Filename)%(Extension)"/>
     <EmbeddedResource Include="..\ReactiveUI.Tests\Properties\Resources.resx" Link="Properties\Resources.resx">

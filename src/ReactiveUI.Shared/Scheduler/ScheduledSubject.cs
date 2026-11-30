@@ -137,9 +137,19 @@ public class ScheduledSubject<T> : ISignal<T>
     /// <param name="inner">The inner subject subscription.</param>
     private sealed class Subscription(ScheduledSubject<T> parent, IDisposable inner) : IDisposable
     {
+        /// <summary>Latched to 1 by the first dispose.</summary>
+        private int _disposed;
+
         /// <inheritdoc/>
         public void Dispose()
         {
+            // Disposing twice must not release the subscriber count twice, or the default observer would be
+            // re-attached while another subscriber is still active.
+            if (Interlocked.Exchange(ref _disposed, 1) != 0)
+            {
+                return;
+            }
+
             inner.Dispose();
             parent.OnUnsubscribe();
         }

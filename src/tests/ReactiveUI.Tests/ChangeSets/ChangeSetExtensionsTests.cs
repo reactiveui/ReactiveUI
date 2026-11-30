@@ -9,7 +9,7 @@ using System.Collections.Specialized;
 namespace ReactiveUI.Tests.ChangeSets;
 
 /// <summary>Tests for the change-set translation edge cases in <see cref="ChangeSetExtensions"/>.</summary>
-public class ChangeSetExtensionsTests
+public partial class ChangeSetExtensionsTests
 {
     /// <summary>An add with an unknown (-1) starting index appends to the end of the shadow.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>

@@ -6,7 +6,7 @@
 namespace ReactiveUI.Tests.Activation;
 
 /// <summary>Tests for the <see cref="ViewModelActivator" />.</summary>
-public class ViewModelActivatorTests
+public partial class ViewModelActivatorTests
 {
     /// <summary>Tests the activating ticks activated observable.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>

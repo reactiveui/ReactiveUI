@@ -30,12 +30,6 @@ public class ObservableCollectionChangedToListChangedTransformerTest
     /// <summary>The value five used in the tests.</summary>
     private const int Five = 5;
 
-    /// <summary>The value six used in the tests.</summary>
-    private const int Six = 6;
-
-    /// <summary>The value seven used in the tests.</summary>
-    private const int Seven = 7;
-
     /// <summary>The value eight used in the tests.</summary>
     private const int Eight = 8;
 
@@ -71,7 +65,7 @@ public class ObservableCollectionChangedToListChangedTransformerTest
         await Assert.That(results[0].NewIndex).IsEqualTo(Two);
     }
 
-    /// <summary>Tests that Remove action produces ListChangedType.ItemDeleted events.</summary>
+    /// <summary>Checks that each range deletion reports the index the next item shifts into.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
     public async Task AsListChangedEventArgs_Remove_ProducesItemDeletedEvents()
@@ -85,10 +79,11 @@ public class ObservableCollectionChangedToListChangedTransformerTest
         var results = eventArgs.AsListChangedEventArgs().ToList();
 
         await Assert.That(results).Count().IsEqualTo(Three);
-        await Assert.That(results[0].ListChangedType).IsEqualTo(ListChangedType.ItemDeleted);
-        await Assert.That(results[0].NewIndex).IsEqualTo(Five);
-        await Assert.That(results[1].NewIndex).IsEqualTo(Six);
-        await Assert.That(results[Two].NewIndex).IsEqualTo(Seven);
+        foreach (var result in results)
+        {
+            await Assert.That(result.ListChangedType).IsEqualTo(ListChangedType.ItemDeleted);
+            await Assert.That(result.NewIndex).IsEqualTo(Five);
+        }
     }
 
     /// <summary>Tests that Add action produces ListChangedType.ItemAdded events.</summary>

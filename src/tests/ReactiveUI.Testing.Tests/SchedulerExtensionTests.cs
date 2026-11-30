@@ -12,7 +12,7 @@ namespace ReactiveUI.Testing.Tests;
 /// <summary>Tests for SchedulerExtensions.</summary>
 [NotInParallel]
 [TestExecutor<AppBuilderTestExecutor>]
-public sealed class SchedulerExtensionTests
+public sealed partial class SchedulerExtensionTests
 {
     /// <summary>The message used when the scheduler is not set as expected.</summary>
     private const string SchedulerNotSetMessage = "Scheduler not set correctly";

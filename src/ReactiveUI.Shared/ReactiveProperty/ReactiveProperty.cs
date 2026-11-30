@@ -161,11 +161,7 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
         {
             if (_checkIf.Equals(_value, value))
             {
-                if (!_isDistinctUntilChanged)
-                {
-                    _valueRefereshed.OnNext(_value);
-                }
-
+                SignalDuplicate();
                 return;
             }
 
@@ -409,7 +405,16 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
 #else
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
 #endif
-    public void CheckValidation() => _checkValidation.OnNext(_value);
+    public void CheckValidation()
+    {
+        // The validation signal is disposed with the property, and signalling a disposed signal throws.
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        _checkValidation.OnNext(_value);
+    }
 
     /// <summary>Refreshes the current value and notifies subscribers of any changes.</summary>
     /// <remarks>Call this method to force the value to be re-evaluated and to raise change notifications,
@@ -417,6 +422,12 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
     /// of property setters.</remarks>
     public void Refresh()
     {
+        // The refresh signal is disposed with the property, and signalling a disposed signal throws.
+        if (IsDisposed)
+        {
+            return;
+        }
+
         SetValue(_value);
         _valueRefereshed.OnNext(_value);
         this.RaisingPropertyChanged(nameof(Value));
@@ -487,6 +498,18 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
 
         _errorChanged.Value.OnCompleted();
         _errorChanged.Value.Dispose();
+    }
+
+    /// <summary>Re-publishes the current value when duplicates are allowed.</summary>
+    private void SignalDuplicate()
+    {
+        // The refresh signal is disposed with the property, and signalling a disposed signal throws.
+        if (_isDistinctUntilChanged || IsDisposed)
+        {
+            return;
+        }
+
+        _valueRefereshed.OnNext(_value);
     }
 
     /// <summary>Sets the current value and notifies subscribers of the change.</summary>
@@ -728,6 +751,12 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
                             otherValues.Add(inner);
                         }
                     }
+                }
+
+                // Validators that report empty collections have no errors, so they must not make the property invalid.
+                if (stringValues.Count + otherValues.Count == 0)
+                {
+                    return null;
                 }
 
                 var result = new object?[stringValues.Count + otherValues.Count];

@@ -4,7 +4,11 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.ComponentModel;
+#if REACTIVE_SHIM
+using ReactiveUI.Reactive.Blazor.Internal;
+#else
 using ReactiveUI.Blazor.Internal;
+#endif
 
 namespace ReactiveUI.Blazor.Tests;
 
@@ -12,7 +16,7 @@ namespace ReactiveUI.Blazor.Tests;
 /// Tests for <see cref="ViewModelReactivitySink{T}"/>, the sink that re-renders a component when its view model is
 /// reassigned and whenever the currently observed view model raises a property change.
 /// </summary>
-public class ViewModelReactivitySinkTests
+public partial class ViewModelReactivitySinkTests
 {
     /// <summary>The component property name the sink watches for view model reassignment.</summary>
     private const string ViewModelPropertyName = nameof(ComponentStub.ViewModel);

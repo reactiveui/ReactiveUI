@@ -11,7 +11,7 @@ using System.Text.Json;
 namespace ReactiveUI.Tests.ReactiveObjects;
 
 /// <summary>Tests for ReactiveRecord - a record-based reactive object implementation.</summary>
-public class ReactiveRecordTests
+public partial class ReactiveRecordTests
 {
     /// <summary>Test that the Changing observable fires before property changes.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>

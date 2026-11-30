@@ -12,6 +12,15 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="CsCheck"/>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- These files use no Apple APIs and can be exercised without the iOS test host. -->
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\IndexNormalizer.cs" Link="Platforms\Apple\IndexNormalizer.cs"/>
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\Update.cs" Link="Platforms\Apple\Update.cs"/>
+    <Compile Include="..\..\ReactiveUI\Platforms\apple-common\UpdateType.cs" Link="Platforms\Apple\UpdateType.cs"/>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ReactiveUI.Test.Utilities\ReactiveUI.Test.Utilities.csproj"/>
     <ProjectReference Include="..\..\ReactiveUI\ReactiveUI.csproj"/>
     <ProjectReference Include="..\..\ReactiveUI.Unsafe\ReactiveUI.Unsafe.csproj"/>

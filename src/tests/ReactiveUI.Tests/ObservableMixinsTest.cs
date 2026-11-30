@@ -12,7 +12,7 @@ using ReactiveUI.Builder;
 namespace ReactiveUI.Tests;
 
 /// <summary>Tests for <see cref="ObservableMixins" />.</summary>
-public class ObservableMixinsTest
+public partial class ObservableMixinsTest
 {
     /// <summary>
     /// Verifies that <see cref="ObservableMixins.WhereNotNull{T}(IObservable{T})" /> can be used before ReactiveUI has

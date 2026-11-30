@@ -11,7 +11,7 @@ namespace ReactiveUI.Blazor.Tests;
 /// Tests for <see cref="ReactiveComponentState"/>, the container that owns a reactive Blazor component's activation
 /// signals, lifetime subscriptions and first-render subscriptions.
 /// </summary>
-public class ReactiveComponentStateTests
+public partial class ReactiveComponentStateTests
 {
     /// <summary>Verifies that the first-render subscription can be read back after it is assigned.</summary>
     /// <returns>A Task representing the asynchronous test operation.</returns>

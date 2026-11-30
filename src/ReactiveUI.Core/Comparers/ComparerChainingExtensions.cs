@@ -87,6 +87,12 @@ public static class ComparerChainingExtensions
         public IComparer<T> ThenByDescending<TValue>(
             Func<T, TValue> selector,
             IComparer<TValue> comparer) =>
-            new ChainedComparer<T>(parent, (x, y) => -comparer.Compare(selector(x), selector(y)));
+            new ChainedComparer<T>(parent, (x, y) =>
+            {
+                var result = comparer.Compare(selector(x), selector(y));
+
+                // Comparers may return int.MinValue, which cannot be negated.
+                return result == int.MinValue ? int.MaxValue : -result;
+            });
     }
 }

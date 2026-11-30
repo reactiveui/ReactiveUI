@@ -214,7 +214,8 @@ public static class ChangeSetExtensions
                 var newItems = e.NewItems!;
                 var oldItems = e.OldItems!;
                 var start = e.NewStartingIndex;
-                for (var i = 0; i < newItems.Count; i++)
+                var pairedCount = Math.Min(newItems.Count, oldItems.Count);
+                for (var i = 0; i < pairedCount; i++)
                 {
                     var current = (T)newItems[i]!;
                     var previous = (T)oldItems[i]!;
@@ -226,23 +227,51 @@ public static class ChangeSetExtensions
 
                     changes.Add(new(ReactiveChangeReason.Replace, current, previous, index, -1));
                 }
+
+                // A replacement can change the range length. Report unmatched items as removes or adds.
+                var removeIndex = start < 0 ? -1 : start + pairedCount;
+                for (var i = pairedCount; i < oldItems.Count; i++)
+                {
+                    var item = (T)oldItems[i]!;
+                    RemoveFromShadow(removeIndex, item);
+                    changes.Add(new(ReactiveChangeReason.Remove, item, default, removeIndex, -1));
+                }
+
+                for (var i = pairedCount; i < newItems.Count; i++)
+                {
+                    var item = (T)newItems[i]!;
+                    var index = start < 0 ? _shadow.Count : start + i;
+                    _shadow.Insert(index, item);
+                    changes.Add(new(ReactiveChangeReason.Add, item, default, index, -1));
+                }
             }
 
-            /// <summary>Records a moved item in the shadow and the change list.</summary>
+            /// <summary>Records moved items in the shadow and the change list.</summary>
             /// <param name="e">The collection-changed event arguments.</param>
             /// <param name="changes">The change list being built.</param>
             private void ApplyMove(NotifyCollectionChangedEventArgs e, List<ReactiveChange<T>> changes)
             {
                 // NewItems is always populated for a Move by the sealed NotifyCollectionChangedEventArgs ctors.
-                var item = (T)e.NewItems![0]!;
-                if (e.OldStartingIndex >= 0 && e.OldStartingIndex < _shadow.Count)
-                {
-                    _shadow.RemoveAt(e.OldStartingIndex);
-                }
+                var items = e.NewItems!;
+                var oldStart = e.OldStartingIndex;
+                var newStart = e.NewStartingIndex;
+                var movingForward = newStart > oldStart;
 
-                var index = e.NewStartingIndex < 0 ? _shadow.Count : e.NewStartingIndex;
-                _shadow.Insert(index, item);
-                changes.Add(new(ReactiveChangeReason.Move, item, default, index, e.OldStartingIndex));
+                // A forward range move must move the last item first to keep earlier source indexes unchanged.
+                for (var offset = 0; offset < items.Count; offset++)
+                {
+                    var itemIndex = movingForward ? items.Count - 1 - offset : offset;
+                    var item = (T)items[itemIndex]!;
+                    var previousIndex = oldStart < 0 ? oldStart : oldStart + itemIndex;
+                    if (previousIndex >= 0 && previousIndex < _shadow.Count)
+                    {
+                        _shadow.RemoveAt(previousIndex);
+                    }
+
+                    var index = newStart < 0 ? _shadow.Count : newStart + itemIndex;
+                    _shadow.Insert(index, item);
+                    changes.Add(new(ReactiveChangeReason.Move, item, default, index, previousIndex));
+                }
             }
 
             /// <summary>Re-syncs the shadow against the collection's current contents on a reset.</summary>

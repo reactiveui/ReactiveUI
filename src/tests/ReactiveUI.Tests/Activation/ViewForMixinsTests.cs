@@ -18,7 +18,7 @@ using Splat.Builder;
 namespace ReactiveUI.Tests.Activation;
 
 /// <summary>Tests for the activation extension members on <see cref="ViewForMixins"/>.</summary>
-public class ViewForMixinsTests
+public partial class ViewForMixinsTests
 {
     /// <summary>The <c>Func&lt;IEnumerable&lt;IDisposable&gt;&gt;</c> activation overload runs the block on activation and
     /// disposes its returned resources on deactivation.</summary>

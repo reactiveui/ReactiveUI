@@ -254,17 +254,15 @@ public static partial class AutoPersistHelperMixins
         where TItem : IReactiveObject
         where TCollection : INotifyCollectionChanged, IEnumerable<TItem>
     {
-        Dictionary<TItem, IDisposable> trackers = [];
+        Dictionary<TItem, (IDisposable Tracker, int Count)> trackers = [];
 
         var subscription = collection.ActOnEveryObject<TItem, TCollection>(
             x =>
             {
-                if (trackers.ContainsKey(x))
-                {
-                    return;
-                }
-
-                trackers[x] = startTracking(x);
+                // One tracker serves every copy of an item; count the copies so removing one keeps the rest persisted.
+                trackers[x] = trackers.TryGetValue(x, out var existing)
+                    ? (existing.Tracker, existing.Count + 1)
+                    : (startTracking(x), 1);
             },
             x => DisposeAndRemove(trackers, x));
 
@@ -274,7 +272,7 @@ public static partial class AutoPersistHelperMixins
 
             foreach (var kvp in trackers)
             {
-                kvp.Value.Dispose();
+                kvp.Value.Tracker.Dispose();
             }
 
             trackers.Clear();
@@ -285,15 +283,21 @@ public static partial class AutoPersistHelperMixins
     /// <typeparam name="TItem">The item type.</typeparam>
     /// <param name="disposerList">The map of items to their auto-persist subscriptions.</param>
     /// <param name="item">The item that was removed from the collection.</param>
-    private static void DisposeAndRemove<TItem>(Dictionary<TItem, IDisposable> disposerList, TItem item)
+    private static void DisposeAndRemove<TItem>(Dictionary<TItem, (IDisposable Tracker, int Count)> disposerList, TItem item)
         where TItem : notnull
     {
-        if (!disposerList.TryGetValue(item, out var disposable))
+        if (!disposerList.TryGetValue(item, out var entry))
         {
             return;
         }
 
-        disposable.Dispose();
+        if (entry.Count > 1)
+        {
+            disposerList[item] = (entry.Tracker, entry.Count - 1);
+            return;
+        }
+
+        entry.Tracker.Dispose();
         _ = disposerList.Remove(item);
     }
 

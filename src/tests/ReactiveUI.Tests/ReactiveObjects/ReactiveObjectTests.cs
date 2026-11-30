@@ -12,7 +12,7 @@ using ReactiveUI.Tests.Utilities;
 namespace ReactiveUI.Tests.ReactiveObjects;
 
 /// <summary>Tests for <see cref="ReactiveObject" /> change notification behavior.</summary>
-public class ReactiveObjectTests
+public partial class ReactiveObjectTests
 {
     /// <summary>The "Foo" text value used in property change tests.</summary>
     private const string FooText = "Foo";

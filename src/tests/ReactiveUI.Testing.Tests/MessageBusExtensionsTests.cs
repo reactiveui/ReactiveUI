@@ -11,7 +11,7 @@ namespace ReactiveUI.Testing.Tests;
 /// <summary>Tests for <see cref="MessageBusExtensions"/> which provides testing utilities for overriding the default MessageBus during tests.</summary>
 [NotInParallel]
 [TestExecutor<WithMessageBusExecutor>]
-public class MessageBusExtensionsTests
+public partial class MessageBusExtensionsTests
 {
     /// <summary>The expected result returned from the function executed with the test message bus.</summary>
     private const int ExpectedFunctionResult = 42;

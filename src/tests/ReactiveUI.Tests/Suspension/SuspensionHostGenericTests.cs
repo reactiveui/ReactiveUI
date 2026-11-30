@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace ReactiveUI.Tests.Suspension;
 
 /// <summary>Tests for the generic <see cref="SuspensionHost{TAppState}"/>.</summary>
-public class SuspensionHostGenericTests
+public partial class SuspensionHostGenericTests
 {
     /// <summary>The sample state value used to seed the host.</summary>
     private const int SampleStateValue = 42;

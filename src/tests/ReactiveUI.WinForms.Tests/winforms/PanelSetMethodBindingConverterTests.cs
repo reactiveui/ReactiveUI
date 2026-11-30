@@ -10,7 +10,7 @@ namespace ReactiveUI.WinForms.Tests.Winforms;
 /// <summary>Tests for PanelSetMethodBindingConverter.</summary>
 [NotInParallel]
 [TestExecutor<WinFormsTestExecutor>]
-public class PanelSetMethodBindingConverterTests
+public partial class PanelSetMethodBindingConverterTests
 {
     /// <summary>The affinity returned for an enumerable bound to a control collection.</summary>
     private const int EnumerableControlAffinity = 10;

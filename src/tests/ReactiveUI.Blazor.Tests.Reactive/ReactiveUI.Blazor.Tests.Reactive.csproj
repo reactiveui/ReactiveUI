@@ -15,11 +15,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="CsCheck"/>
     <ProjectReference Include="..\..\ReactiveUI.Blazor.Reactive\ReactiveUI.Blazor.Reactive.csproj"/>
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="ReactiveUI.Primitives.Reactive.Concurrency"/>
     <Compile Include="..\ReactiveUI.Blazor.Tests\BlazorReactiveUIBuilderExtensionsTests.cs" Link="BlazorReactiveUIBuilderExtensionsTests.cs"/>
+    <Compile Include="..\ReactiveUI.Blazor.Tests\ViewModelReactivitySinkTests*.cs" Link="%(Filename)%(Extension)"/>
   </ItemGroup>
 </Project>

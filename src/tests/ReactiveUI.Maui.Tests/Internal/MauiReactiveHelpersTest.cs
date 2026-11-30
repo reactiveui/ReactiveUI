@@ -10,7 +10,7 @@ using ReactiveUI.Maui.Internal;
 namespace ReactiveUI.Maui.Tests.Internal;
 
 /// <summary>Tests for MauiReactiveHelpers.</summary>
-public sealed class MauiReactiveHelpersTest
+public sealed partial class MauiReactiveHelpersTest
 {
     /// <summary>Tests that CreatePropertyChangedPulse emits when the property changes.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
@@ -83,7 +83,7 @@ public sealed class MauiReactiveHelpersTest
 
         /// <summary>Raises the <see cref="PropertyChanged"/> event.</summary>
         /// <param name="propertyName">The name of the property that changed.</param>
-        private void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
+        public void OnPropertyChanged([CallerMemberName] string? propertyName = null) =>
             PropertyChanged?.Invoke(this, new(propertyName));
     }
 }
