@@ -2,17 +2,5 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "local>reactiveui/.github:renovate"
-    ],
-    "packageRules": [
-        {
-            "description": "Include the MAUI test helpers in the shared test tooling group.",
-            "matchManagers": [
-                "nuget"
-            ],
-            "groupName": "test tooling",
-            "matchPackageNames": [
-                "Mocks.Maui"
-            ]
-        }
     ]
 }
