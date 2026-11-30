@@ -14,7 +14,7 @@ using ICanActivateContract = ReactiveUI.ICanActivate;
 namespace ReactiveUI.Tests.Activation;
 
 /// <summary>Tests for the <see cref="CanActivateViewFetcher" />.</summary>
-public class CanActivateViewFetcherTests
+public partial class CanActivateViewFetcherTests
 {
     /// <summary>Verifies an activate/deactivate/activate cycle emits the expected sequence.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>

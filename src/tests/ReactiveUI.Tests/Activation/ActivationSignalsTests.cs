@@ -12,7 +12,7 @@ namespace ReactiveUI.Tests.Activation;
 /// Tests for the activation-signal plumbing the platform view types share. Those types extend unrelated platform
 /// base classes, so this helper is linked into each platform assembly instead of inherited from a common base.
 /// </summary>
-public class ActivationSignalsTests
+public partial class ActivationSignalsTests
 {
     /// <summary>An arbitrary value used to prove the additional signal still delivers.</summary>
     private const int SentinelValue = 42;
