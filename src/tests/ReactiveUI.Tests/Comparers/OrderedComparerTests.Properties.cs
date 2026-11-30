@@ -16,6 +16,45 @@ public partial class OrderedComparerTests
     /// <summary>Lists of pairs used as sort input.</summary>
     private static readonly Gen<(int First, int Second)[]> PairsGen = PairGen.Array[0, 30];
 
+    /// <summary>Descending comparers reverse the sign even when the key comparer returns the minimum integer.</summary>
+    /// <returns>A task that checks both comparison directions.</returns>
+    [Test]
+    public Task DescendingReversesExtremeComparerResults() =>
+        Gen.Int[1, int.MaxValue].SampleAsync(static async key =>
+        {
+            var extreme = Comparer<int>.Create(static (left, right) =>
+            {
+                if (left == right)
+                {
+                    return 0;
+                }
+
+                return left < right ? int.MinValue : int.MaxValue;
+            });
+            var primary = OrderedComparer<int>.OrderBy(static _ => 0);
+            var chained = primary.ThenByDescending(static value => value, extreme);
+            var ordered = OrderedComparer<int>.OrderByDescending(static value => value, extreme);
+
+            await Assert.That(chained.Compare(0, key)).IsGreaterThan(0);
+            await Assert.That(chained.Compare(key, 0)).IsLessThan(0);
+            await Assert.That(ordered.Compare(0, key)).IsGreaterThan(0);
+            await Assert.That(ordered.Compare(key, 0)).IsLessThan(0);
+        });
+
+    /// <summary>A chain of ascending and descending keys orders the same triples as a lexicographic comparison.</summary>
+    /// <returns>A task that checks the comparison of all pairs in a generated triple.</returns>
+    [Test]
+    public Task ChainedOrderIsTransitive() =>
+        Gen.Select(PairGen, PairGen, PairGen).SampleAsync(static async (first, second, third) =>
+        {
+            var ordered = new[] { first, second, third }.OrderBy(static pair => pair.First).ThenByDescending(static pair => pair.Second).ToArray();
+            var comparer = OrderedComparer<(int First, int Second)>.OrderBy(static pair => pair.First).ThenByDescending(static pair => pair.Second);
+
+            await Assert.That(comparer.Compare(ordered[0], ordered[1])).IsLessThanOrEqualTo(0);
+            await Assert.That(comparer.Compare(ordered[1], ordered[2])).IsLessThanOrEqualTo(0);
+            await Assert.That(comparer.Compare(ordered[0], ordered[2])).IsLessThanOrEqualTo(0);
+        });
+
     /// <summary>Sorting with a chained comparer must match the equivalent LINQ ordering.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>
     [Test]

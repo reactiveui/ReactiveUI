@@ -64,6 +64,45 @@ public partial class ChangeSetExtensionsTests
         Clear = 5,
     }
 
+    /// <summary>Range notifications replay to the same positions as the original collection mutations.</summary>
+    /// <returns>A task that checks the replay after each range operation.</returns>
+    [Test]
+    public Task ReplayingRangeChangesReproducesSource() =>
+        Gen.Select(Gen.Int[2, 12], Gen.Int.Array[2, 8], Gen.Int.Array[1, 8], Gen.Int[0, MaxSeed], Gen.Int[0, MaxSeed])
+            .SampleAsync(static async (count, items, replacements, first, second) =>
+            {
+                var source = new ListSource([.. Enumerable.Range(0, count)]);
+                var model = new List<int>();
+                using var subscription = ChangeSetExtensions.ToReactiveChangeSet<ListSource, int>(source)
+                    .Subscribe(batch =>
+                    {
+                        foreach (var change in batch)
+                        {
+                            Replay(model, change);
+                        }
+                    });
+                var start = first % (count + 1);
+                var destination = second % (count + 1);
+
+                source.Items.InsertRange(start, items);
+                source.Raise(new(NotifyCollectionChangedAction.Add, (IList)items, start));
+                await Assert.That(model.SequenceEqual(source)).IsTrue();
+
+                source.Items.RemoveRange(start, items.Length);
+                source.Items.InsertRange(destination, items);
+                source.Raise(new(NotifyCollectionChangedAction.Move, (IList)items, destination, start));
+                await Assert.That(model.SequenceEqual(source)).IsTrue();
+
+                source.Items.RemoveRange(destination, items.Length);
+                source.Items.InsertRange(destination, replacements);
+                source.Raise(new(NotifyCollectionChangedAction.Replace, (IList)replacements, items, destination));
+                await Assert.That(model.SequenceEqual(source)).IsTrue();
+
+                source.Items.RemoveRange(destination, replacements.Length);
+                source.Raise(new(NotifyCollectionChangedAction.Remove, (IList)replacements, destination));
+                await Assert.That(model.SequenceEqual(source)).IsTrue();
+            });
+
     /// <summary>Replaying every emitted change set on a plain list must always reproduce the source collection.</summary>
     /// <returns>A <see cref="Task" /> representing the asynchronous operation.</returns>
     [Test]
