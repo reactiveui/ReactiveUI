@@ -11,7 +11,8 @@ using TUnit.Core.Interfaces;
 namespace ReactiveUI.Tests.Wpf;
 
 /// <summary>Tests for <see cref="ViewContractObservableHelpers"/>.</summary>
-public class ViewContractObservableHelpersTests
+[NotInParallel]
+public partial class ViewContractObservableHelpersTests
 {
     /// <summary>The initial orientation returned by the platform.</summary>
     private const string Portrait = "portrait";
@@ -30,9 +31,17 @@ public class ViewContractObservableHelpersTests
     [Test]
     public async Task Create_TestMode_ReturnsSilentObservable()
     {
-        var values = ViewContractObservableHelpers.Create(static () => Portrait, Signal.Emit<string?>(Landscape)).Collect();
-
-        await Assert.That(values).IsEmpty();
+        var wasTestMode = ModeDetector.InUnitTestRunner();
+        ModeDetector.OverrideModeDetector(new FixedModeDetector(true));
+        try
+        {
+            var values = ViewContractObservableHelpers.Create(static () => Portrait, Signal.Emit<string?>(Landscape)).Collect();
+            await Assert.That(values).IsEmpty();
+        }
+        finally
+        {
+            ModeDetector.OverrideModeDetector(new FixedModeDetector(wasTestMode));
+        }
     }
 
     /// <summary>Verifies that runtime mode starts with the current orientation and removes consecutive duplicates.</summary>
@@ -55,11 +64,17 @@ public class ViewContractObservableHelpersTests
     [TestExecutor<LoggingRegistrationExecutor>]
     public async Task GetPlatformOrientation_RegisteredPlatform_ReturnsPlatformCallback()
     {
-        AppLocator.CurrentMutable.RegisterConstant<IPlatformOperations>(new FixedPlatformOperations());
-
-        var getOrientation = ViewContractObservableHelpers.GetPlatformOrientation(new LoggerHost().Log());
-
-        await Assert.That(getOrientation()).IsEqualTo(Landscape);
+        var platform = new FixedPlatformOperations();
+        AppLocator.CurrentMutable.RegisterConstant<IPlatformOperations>(platform);
+        try
+        {
+            var getOrientation = ViewContractObservableHelpers.GetPlatformOrientation(new LoggerHost().Log());
+            await Assert.That(getOrientation()).IsEqualTo(Landscape);
+        }
+        finally
+        {
+            AppLocator.CurrentMutable.UnregisterCurrent<IPlatformOperations>();
+        }
     }
 
     /// <summary>Verifies that a missing platform is logged and represented by a null orientation callback.</summary>
@@ -87,6 +102,7 @@ public class ViewContractObservableHelpersTests
         /// <inheritdoc/>
         public async ValueTask ExecuteTest(TestContext context, Func<ValueTask> action)
         {
+            var wasTestMode = ModeDetector.InUnitTestRunner();
             ModeDetector.OverrideModeDetector(new FixedModeDetector(false));
             try
             {
@@ -94,7 +110,7 @@ public class ViewContractObservableHelpersTests
             }
             finally
             {
-                ModeDetector.OverrideModeDetector(new FixedModeDetector(true));
+                ModeDetector.OverrideModeDetector(new FixedModeDetector(wasTestMode));
             }
         }
     }

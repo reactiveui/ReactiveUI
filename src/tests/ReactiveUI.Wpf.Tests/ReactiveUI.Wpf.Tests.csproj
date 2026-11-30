@@ -22,6 +22,18 @@
     <Compile Remove="**\*.cs"/>
     <None Include="**\*.cs"/>
     <Compile Include="API\**\*.cs"/>
+    <Compile Include="SharedPlatform\**\*.cs"/>
+    <PackageReference Include="CsCheck"/>
+  </ItemGroup>
+
+  <ItemGroup Condition="!$(TargetFramework.Contains('-windows'))">
+    <!-- Exercise the managed helpers on hosts without WPF. -->
+    <Compile Remove="SharedPlatform\IdleTimeoutObservableTests.Properties.cs"/>
+    <Compile Include="..\..\Shared\Platform\ObserveOnObservable.cs" Link="SharedPlatform\ObserveOnObservable.cs"/>
+    <Compile Include="..\..\Shared\ViewHostResolution.cs" Link="SharedPlatform\ViewHostResolution.cs"/>
+    <Compile Include="..\..\Shared\ViewContractObservableHelpers.cs" Link="SharedPlatform\ViewContractObservableHelpers.cs"/>
+    <Compile Include="Xaml\Mocks\RecordingViewLocator.cs"/>
+    <Compile Include="Wpf\ViewContractObservableHelpersTests.cs"/>
   </ItemGroup>
   
   <!-- UseWindowsForms adds implicit global usings for System.Windows.Forms and System.Drawing, which collide with the
