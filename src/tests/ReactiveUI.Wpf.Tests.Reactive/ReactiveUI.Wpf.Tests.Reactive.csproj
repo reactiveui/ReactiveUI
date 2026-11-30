@@ -48,6 +48,7 @@
         <UseWindowsForms>true</UseWindowsForms>
       </PropertyGroup>
       <ItemGroup>
+        <PackageReference Include="CsCheck"/>
         <ProjectReference Include="..\..\ReactiveUI.Wpf.Reactive\ReactiveUI.Wpf.Reactive.csproj"/>
         <ProjectReference Include="..\..\ReactiveUI.Wpf.Unsafe.Reactive\ReactiveUI.Wpf.Unsafe.Reactive.csproj"/>
         <ProjectReference Include="..\..\ReactiveUI.Blend.Reactive\ReactiveUI.Blend.Reactive.csproj"/>
@@ -56,6 +57,7 @@
         <Using Include="ReactiveUI.Binding.Reactive.Wpf"/>
         <Using Include="ReactiveUI.Primitives.Reactive.Concurrency"/>
         <Compile Include="..\ReactiveUI.Wpf.Tests\Wpf\**\*.cs" Link="Wpf\%(RecursiveDir)%(Filename)%(Extension)"/>
+        <Compile Include="..\ReactiveUI.Wpf.Tests\SharedPlatform\ViewContractObservableHelpersTests.Properties.cs" Link="SharedPlatform\ViewContractObservableHelpersTests.Properties.cs"/>
         <Compile Include="..\ReactiveUI.Wpf.Tests\Xaml\**\*.cs" Link="Xaml\%(RecursiveDir)%(Filename)%(Extension)"/>
         <Compile Include="..\ReactiveUI.Wpf.Tests\WhenAny\**\*.cs" Link="WhenAny\%(RecursiveDir)%(Filename)%(Extension)"/>
         <Compile Include="..\ReactiveUI.Wpf.Tests\ReactiveObjects\**\*.cs" Link="ReactiveObjects\%(RecursiveDir)%(Filename)%(Extension)"/>
