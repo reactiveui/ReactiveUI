@@ -458,10 +458,12 @@ test_results/
 # Claude Settings
 .claude/
 
-# Project specific
-.dotnet-home/
-*.GeneratedMSBuildEditorConfig.editorconfig
+# Operating system files
 .DS_Store
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Project specific
+.dotnet-home/
+*.GeneratedMSBuildEditorConfig.editorconfig
