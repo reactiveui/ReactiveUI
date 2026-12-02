@@ -11,11 +11,13 @@ permissions:
 
 jobs:
     sonarcloud:
-        uses: reactiveui/actions-common/.github/workflows/workflow-common-sonarcloud.yml@e07297f2914b5af0b96e82ddb6872835156a0287 # main
+        uses: reactiveui/actions-common/.github/workflows/workflow-common-sonarcloud.yml@8f0dfc447c3cb6c93890c56f77572542fd11b044 # main
         with:
             productNamespacePrefix: ReactiveUI
             solutionFile: reactiveui.slnx
             installWorkloads: true
+            # Sonar coverage includes the WPF, WinUI and WinForms tests.
+            runsOn: windows-latest
             # Test only the test projects: the solution also builds the documentation example apps, which are not tests.
             testProjects: |
                 tests/**/*.csproj
@@ -28,7 +30,7 @@ jobs:
             # smells and duplication.
             #  - Shared/Platform fused Rx-replacement observables are compile-linked into every platform assembly and
             #    only exercisable via platform tests; the Shared/ root helpers stay measured (core test suite covers them).
-            #  - The scan runs on windows-latest (see workflow-common-sonarcloud.yml runsOn) so it builds and runs the
+            #  - The scan runs on Windows so it builds and runs the
             #    core + WPF + WinUI + WinForms tests — that platform code stays measured (e.g. CreatesWinformsCommandBinding
             #    sits at ~99%). What it CANNOT run is the android/apple per-OS code under ReactiveUI/Platforms/{android,
             #    apple-common,ios,mac,tvos,uikit-common,mobile-common}: those need an emulator/device or a mac runner, so
