@@ -224,6 +224,7 @@ public partial class ViewModelControlHost : UserControl, IReactiveObject, IViewF
         var view = _resolveView(ViewLocator ?? GetCurrent(), viewModel, contract);
         if (view is null)
         {
+            Content = DefaultContent;
             return;
         }
 

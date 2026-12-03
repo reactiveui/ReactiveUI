@@ -155,14 +155,19 @@ public class WinFormsViewModelViewHostTests
         await Assert.That(target.CurrentView).IsSameReferenceAs(defaultContent);
     }
 
-    /// <summary>When the view locator resolves no view, the host leaves the current content unchanged.</summary>
+    /// <summary>When the view locator resolves no view, the host shows the default content.</summary>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     [Test]
-    public async Task UnresolvableViewModel_LeavesContentUnchanged()
+    public async Task UnresolvableViewModel_ShowsDefaultContent()
     {
-        var viewLocator = new FakeViewLocator { LocatorFunc = static _ => null! };
-        using var target = new WinFormsViewModelViewHost { CacheViews = false, ViewLocator = viewLocator, ViewModel = new FakeWinformViewModel() };
+        var resolveView = true;
+        var viewLocator = new FakeViewLocator { LocatorFunc = _ => resolveView ? new FakeWinformsView() : null! };
+        var defaultContent = new Control();
+        using var target = new WinFormsViewModelViewHost { CacheViews = false, DefaultContent = defaultContent, ViewLocator = viewLocator, ViewModel = new FakeWinformViewModel() };
 
-        await Assert.That(target.CurrentView).IsNull();
+        resolveView = false;
+        target.ViewModel = new FakeWinformViewModel();
+
+        await Assert.That(target.CurrentView).IsSameReferenceAs(defaultContent);
     }
 }
