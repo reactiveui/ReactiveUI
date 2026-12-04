@@ -168,6 +168,53 @@ public class WinFormsViewModelViewHostTests
         resolveView = false;
         target.ViewModel = new FakeWinformViewModel();
 
-        await Assert.That(target.CurrentView).IsSameReferenceAs(defaultContent);
+        using (Assert.Multiple())
+        {
+            await Assert.That(target.CurrentView).IsSameReferenceAs(defaultContent);
+            await Assert.That(target.Controls.Contains(defaultContent)).IsTrue();
+            await Assert.That(defaultContent.IsDisposed).IsFalse();
+        }
+    }
+
+    /// <summary>When the view locator resolves no view and no default content is set, the host keeps the previous view.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task UnresolvableViewModelWithoutDefaultContent_KeepsPreviousView()
+    {
+        var resolveView = true;
+        var viewLocator = new FakeViewLocator { LocatorFunc = _ => resolveView ? new FakeWinformsView() : null! };
+        using var target = new WinFormsViewModelViewHost { CacheViews = false, ViewLocator = viewLocator, ViewModel = new FakeWinformViewModel() };
+        var previousView = target.CurrentView;
+
+        resolveView = false;
+        target.ViewModel = new FakeWinformViewModel();
+
+        using (Assert.Multiple())
+        {
+            await Assert.That(previousView).IsNotNull();
+            await Assert.That(target.CurrentView).IsSameReferenceAs(previousView);
+            await Assert.That(target.Controls.Contains(previousView!)).IsTrue();
+        }
+    }
+
+    /// <summary>Switching from a resolved view back to the default content shows a live default content control.</summary>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    [Test]
+    public async Task ViewModelSetToNullAfterView_ShowsLiveDefaultContent()
+    {
+        var viewLocator = new FakeViewLocator { LocatorFunc = static _ => new FakeWinformsView() };
+        var defaultContent = new Control();
+        using var target = new WinFormsViewModelViewHost { DefaultContent = defaultContent, ViewLocator = viewLocator, ViewModel = new FakeWinformViewModel() };
+        var resolvedView = target.CurrentView;
+
+        target.ViewModel = null;
+
+        using (Assert.Multiple())
+        {
+            await Assert.That(target.CurrentView).IsSameReferenceAs(defaultContent);
+            await Assert.That(target.Controls.Contains(defaultContent)).IsTrue();
+            await Assert.That(defaultContent.IsDisposed).IsFalse();
+            await Assert.That(resolvedView!.IsDisposed).IsTrue();
+        }
     }
 }
