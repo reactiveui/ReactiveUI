@@ -188,11 +188,16 @@ public partial class ViewModelControlHost : UserControl, IReactiveObject, IViewF
         // change the view in the ui
         SuspendLayout();
 
-        // clear out existing visible control view
-        foreach (Control? c in Controls)
+        // Walk backwards because removing a child shifts the collection. DefaultContent is kept alive
+        // because the host shows it again whenever no view resolves.
+        for (var i = Controls.Count - 1; i >= 0; i--)
         {
-            c?.Dispose();
-            Controls.Remove(c);
+            var existing = Controls[i];
+            Controls.RemoveAt(i);
+            if (!ReferenceEquals(existing, view) && !ReferenceEquals(existing, DefaultContent))
+            {
+                existing.Dispose();
+            }
         }
 
         view.Dock = DockStyle.Fill;
@@ -224,6 +229,12 @@ public partial class ViewModelControlHost : UserControl, IReactiveObject, IViewF
         var view = _resolveView(ViewLocator ?? GetCurrent(), viewModel, contract);
         if (view is null)
         {
+            // Without a default the previous view stays, because a null Content cannot clear the hosted control.
+            if (DefaultContent is not null)
+            {
+                Content = DefaultContent;
+            }
+
             return;
         }
 
