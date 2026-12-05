@@ -154,30 +154,39 @@ TUnit flags reference: [https://tunit.dev/docs/reference/command-line-flags](htt
 
 ## Architecture Overview
 
-ReactiveUI is a cross-platform MVVM framework built on Rx.NET and functional reactive programming principles.
+ReactiveUI is a cross-platform MVVM framework. It is built on the `ReactiveUI.Primitives` package (streams, operators, sequencers and disposables). The `*.Reactive` packages build the same source against System.Reactive for apps that use Rx.NET.
 
-### Core Library (`src/ReactiveUI/`)
+### Package families
 
-* `ReactiveObject/` — reactive `INotifyPropertyChanged` base
-* `ReactiveCommand/` — observable command pipelines
-* `Activation/` — view/viewmodel activation lifecycle
-* `Bindings/` — one-way/two-way binding infrastructure
-* `Expression/` — expression tree analysis for observation (`WhenAnyValue`)
-* `Routing/` — navigation/routing
-* `Interactions/` — request/response patterns
-* `Builder/` — DI and service registration patterns
+Each library ships in up to four flavours, keyed on the project name:
 
-### Platform Extensions
+| Project | Built on | Contents |
+|---|---|---|
+| `ReactiveUI.<Name>` | `ReactiveUI.Primitives` | The AOT and trim safe library |
+| `ReactiveUI.<Name>.Reactive` | `ReactiveUI.Primitives.Reactive` (System.Reactive) | The same source, for System.Reactive consumers |
+| `ReactiveUI.<Name>.Unsafe` | the lean library | Opt-in reflection and dynamic-code APIs that are not AOT safe |
+| `ReactiveUI.<Name>.Unsafe.Reactive` | the `.Reactive` library | The same opt-in APIs for the `.Reactive` flavour |
 
-Examples:
+`src/ReactiveShim.props` holds the using-aliases and `DefineConstants` that let one source file compile against either base. Bindings and `WhenAnyValue` come from the `ReactiveUI.Binding` package.
 
-* `ReactiveUI.Wpf/`, `ReactiveUI.WinUI/`, `ReactiveUI.Maui/`, `ReactiveUI.AndroidX/`,
-  `ReactiveUI.Blazor/`, `ReactiveUI.Winforms/`, `ReactiveUI.Testing/`, etc.
+### Source layout (`src/`)
+
+* `ReactiveUI.Core/`: type-agnostic core shared by `ReactiveUI` and `ReactiveUI.Reactive`, its own assembly
+* `ReactiveUI.Shared/`: source compiled into both `ReactiveUI` and `ReactiveUI.Reactive` through `Compile Include`. It holds `ReactiveObject/`, `ReactiveCommand/`, `ReactiveProperty/`, `Activation/`, `Routing/`, `Suspension/`, `Builder/`, `Registration/`, `Scheduler/` and `RxSchedulers.cs`.
+* `ReactiveUI/`: the lean package project, with platform code under `Platforms/<platform>/`
+* `ReactiveUI.Reactive/`: the `.Reactive` package project. It links the same `ReactiveUI.Shared` and `ReactiveUI/Platforms` source.
+* `ReactiveUI.Unsafe/`, `ReactiveUI.Unsafe.Shared/`, `ReactiveUI.Unsafe.Reactive/`: the opt-in reflection APIs
+* `Shared/`: small helpers linked file by file into the projects that need them
+* `Polyfills/`: BCL polyfills compiled into each `net4*` target
+* Platform packages, each with `.Reactive`, and where needed `.Unsafe`, variants: `ReactiveUI.Wpf`, `ReactiveUI.WinUI`, `ReactiveUI.Winforms`, `ReactiveUI.Maui`, `ReactiveUI.AndroidX`, `ReactiveUI.Blazor`, `ReactiveUI.Blend`, `ReactiveUI.Drawing`, `ReactiveUI.Testing`
+* `tests/`, `benchmarks/`, `examples/`
+
+There is no `InternalsVisibleTo` between shipping assemblies. Share code with `Compile Include` links instead.
 
 ### Scheduler Abstraction
 
-* Prefer `RxSchedulers` (AOT-friendly, avoids reflection/AOT attribute propagation)
-* Use `RxApp` only when required (e.g., unit test scheduler detection)
+* Use `RxSchedulers.MainThreadScheduler` and `RxSchedulers.TaskpoolScheduler`. Both are `ISequencer` and AOT friendly.
+* Configure them at startup through the `RxAppBuilder` builder.
 
 See `docs/RxSchedulers.md`.
 
