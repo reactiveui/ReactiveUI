@@ -31,6 +31,8 @@
         <WindowsPackageType>None</WindowsPackageType>
         <!-- Carry the runtime from the referenced SDK so CI runs against that exact version. -->
         <WindowsAppSDKSelfContained Condition="'$(OS)' == 'Windows_NT'">true</WindowsAppSDKSelfContained>
+        <!-- The test host must match the installed dotnet host's architecture, or it cannot load hostfxr.dll. -->
+        <RuntimeIdentifier Condition="'$(OS)' == 'Windows_NT' and '$(RuntimeIdentifier)' == '' and $([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) == 'Arm64'">win-arm64</RuntimeIdentifier>
         <RuntimeIdentifier Condition="'$(OS)' == 'Windows_NT' and '$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
         <WindowsAppSDKSelfContained Condition="'$(OS)' != 'Windows_NT'">false</WindowsAppSDKSelfContained>
         <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
