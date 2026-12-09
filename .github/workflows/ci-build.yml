@@ -95,12 +95,12 @@ jobs:
       - name: Setup .NET
         uses: reactiveui/actions-common/.github/actions/dotnet-environment@895a7c625715d80cf763bcee60e5b68b99b30a8a # main
         with:
-          solution-file: reactiveui-apple.slnx
+          solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
           install-workloads: 'true'
       - name: Build Apple examples
         uses: reactiveui/actions-common/.github/actions/dotnet-build@895a7c625715d80cf763bcee60e5b68b99b30a8a # main
         with:
-          solution-file: reactiveui-apple.slnx
+          solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
 
   # The branch ruleset requires only this check. It waits for every other job and fails when any of them
   # failed or was cancelled, so skipped jobs and matrix legs count correctly and a new job needs no ruleset change.
