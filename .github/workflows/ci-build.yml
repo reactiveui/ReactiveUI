@@ -16,7 +16,7 @@ jobs:
       actions: write # delete the per-OS coverage artifacts after the merge
       pull-requests: write # post the Snyk summary comment
       security-events: write # upload the CodeQL results
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@3e7d3c90c3196e21ab52ee589f9a4a3412591b81 # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@935506a0aea125ab679240878a5129d86ba8bb87 # main
     with:
       configuration: Release
       solutionFile: reactiveui.slnx
@@ -96,12 +96,12 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup .NET
-        uses: reactiveui/actions-common/.github/actions/dotnet-environment@3e7d3c90c3196e21ab52ee589f9a4a3412591b81 # main
+        uses: reactiveui/actions-common/.github/actions/dotnet-environment@935506a0aea125ab679240878a5129d86ba8bb87 # main
         with:
           solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
           install-workloads: 'true'
       - name: Build Apple examples
-        uses: reactiveui/actions-common/.github/actions/dotnet-build@3e7d3c90c3196e21ab52ee589f9a4a3412591b81 # main
+        uses: reactiveui/actions-common/.github/actions/dotnet-build@935506a0aea125ab679240878a5129d86ba8bb87 # main
         with:
           solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
 
