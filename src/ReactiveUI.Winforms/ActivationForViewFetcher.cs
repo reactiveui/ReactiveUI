@@ -40,7 +40,7 @@ public class ActivationForViewFetcher : IActivationForViewFetcher, IEnableLogger
 
                 // We are very likely being called from control's constructor, which means control.Site is not yet set.
                 // We must delay the design mode check until after one of the activation events fires.
-                return new KeepSignal<bool>(GetActivationForControl(control), _ => !GetCachedIsDesignMode(control));
+                return new FusedKeepSignal<bool>(GetActivationForControl(control), _ => !GetCachedIsDesignMode(control));
 
             case null:
                 {

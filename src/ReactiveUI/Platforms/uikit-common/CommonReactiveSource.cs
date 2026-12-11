@@ -82,7 +82,7 @@ internal sealed class CommonReactiveSource<TSource, TUIView, TUIViewCell, TSecti
 
         // Avoid ObservableForProperty/WhenAnyValue (expression trees); filter by property name instead.
         _mainDisposables.Add(
-            new KeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
+            new FusedKeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
                     Changing!,
                     static e => e.PropertyName == nameof(SectionInfo))
                 .Subscribe(new DelegateObserver<IReactivePropertyChangedEventArgs<IReactiveObject>>(
@@ -90,7 +90,7 @@ internal sealed class CommonReactiveSource<TSource, TUIView, TUIViewCell, TSecti
                     ex => this.Log().Error(ex, "Error occurred whilst SectionInfo changing."))));
 
         _mainDisposables.Add(
-            new KeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
+            new FusedKeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
                     Changed!,
                     static e => e.PropertyName == nameof(SectionInfo))
                 .Subscribe(new DelegateObserver<IReactivePropertyChangedEventArgs<IReactiveObject>>(

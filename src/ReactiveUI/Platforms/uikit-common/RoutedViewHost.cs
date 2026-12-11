@@ -333,7 +333,7 @@ public class RoutedViewHost : ReactiveNavigationController
 
             observer.OnNext(view.ViewModel);
 
-            return new KeepSignal<IReactivePropertyChangedEventArgs<ReactiveNavigationController>>(
+            return new FusedKeepSignal<IReactivePropertyChangedEventArgs<ReactiveNavigationController>>(
                     host.Changed,
                     static e => e.PropertyName == nameof(IViewFor.ViewModel))
                 .Subscribe(new DelegateObserver<IReactivePropertyChangedEventArgs<ReactiveNavigationController>>(
