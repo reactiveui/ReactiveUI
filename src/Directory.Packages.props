@@ -5,13 +5,13 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Shared Version Variables">
-    <SplatVersion>22.1.1</SplatVersion>
-    <PrimitivesVersion>10.4.1</PrimitivesVersion>
+    <SplatVersion>23.1.0</SplatVersion>
+    <PrimitivesVersion>11.1.0</PrimitivesVersion>
     <BindingVersion>12.2.0</BindingVersion>
-    <TUnitVersion>1.90.6</TUnitVersion>
+    <TUnitVersion>1.91.0</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <RoslynCommonAnalyzersVersion>5.5.4</RoslynCommonAnalyzersVersion>
+    <RoslynCommonAnalyzersVersion>5.6.1</RoslynCommonAnalyzersVersion>
     <XamarinAndroidXLifecycleLiveDataVersion>2.11.0.1</XamarinAndroidXLifecycleLiveDataVersion>
   </PropertyGroup>
 
@@ -22,24 +22,24 @@
   <Choose>
     <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
       <PropertyGroup Label="Framework-Aligned Versions">
-        <MauiVersion>11.0.10</MauiVersion>
-        <AspNetVersion>11.0.0</AspNetVersion>
-        <SystemTextJsonVersion>11.0.0</SystemTextJsonVersion>
-        <MicrosoftExtensionsVersion>11.0.0</MicrosoftExtensionsVersion>
+        <MauiVersion>11.0.20</MauiVersion>
+        <AspNetVersion>11.0.1</AspNetVersion>
+        <SystemTextJsonVersion>11.0.1</SystemTextJsonVersion>
+        <MicrosoftExtensionsVersion>11.0.1</MicrosoftExtensionsVersion>
       </PropertyGroup>
     </When>
     <When Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
       <PropertyGroup Label="Framework-Aligned Versions">
         <MauiVersion>10.0.130</MauiVersion>
-        <AspNetVersion>10.0.15</AspNetVersion>
-        <SystemTextJsonVersion>10.0.15</SystemTextJsonVersion>
-        <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+        <AspNetVersion>10.0.16</AspNetVersion>
+        <SystemTextJsonVersion>10.0.16</SystemTextJsonVersion>
+        <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
       </PropertyGroup>
     </When>
     <Otherwise>
       <PropertyGroup Label="Framework-Aligned Versions">
-        <SystemTextJsonVersion>10.0.15</SystemTextJsonVersion>
-        <MicrosoftExtensionsVersion>10.0.15</MicrosoftExtensionsVersion>
+        <SystemTextJsonVersion>10.0.16</SystemTextJsonVersion>
+        <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
       </PropertyGroup>
     </Otherwise>
   </Choose>
@@ -87,7 +87,7 @@
     <PackageVersion Include="TUnit" Version="$(TUnitVersion)"/>
     <PackageVersion Include="TUnit.Core" Version="$(TUnitVersion)"/>
     <PackageVersion Include="CsCheck" Version="5.0.2"/>
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0"/>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0"/>
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0"/>
     <PackageVersion Include="Microsoft.Reactive.Testing" Version="7.0.0"/>
     <PackageVersion Include="System.Reactive" Version="7.0.0"/>
@@ -103,12 +103,12 @@
   </ItemGroup>
 
   <ItemGroup Label="Build / SourceLink / Versioning">
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100"/>
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101"/>
     <PackageVersion Include="MinVer" Version="8.0.0"/>
   </ItemGroup>
 
   <ItemGroup Label="Microsoft Extensions / Runtime / Data">
-    <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="11.0.0"/>
+    <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="11.0.1"/>
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)"/>
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="$(MicrosoftExtensionsVersion)"/>
     <PackageVersion Include="System.Text.Json" Version="$(SystemTextJsonVersion)"/>
@@ -127,8 +127,8 @@
 
   <ItemGroup Label="Platform - Blazor / ASP.NET">
     <PackageVersion Include="Microsoft.AspNetCore.Components" Version="$(AspNetVersion)"/>
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15"/>
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15"/>
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16"/>
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16"/>
   </ItemGroup>
 
   <ItemGroup Label="Platform - Android (AndroidX Lifecycle, aligned to 2.11.x)">
@@ -143,7 +143,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Platform - WinUI (non-MAUI only)" Condition="'$(UseMaui)' != 'true'">
-    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.0"/>
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.2"/>
   </ItemGroup>
 
   <ItemGroup Label="Polyfills - ComponentModel.Annotations" Condition="$(TargetFramework.StartsWith('net4')) or $(TargetFramework.EndsWith('-windows10.0.17763.0')) or $(TargetFramework.EndsWith('-windows10.0.19041.0'))">

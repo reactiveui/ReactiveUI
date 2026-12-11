@@ -210,7 +210,7 @@ internal static class MauiReactiveHelpers
             viewContractObservable.Property,
             viewContractObservable.GetValue);
         var currentViewModel = new StartWithObservable<IRoutableViewModel?>(
-            new KeepSignal<RoutingState?>(routerChanged, static router => router is not null)
+            new FusedKeepSignal<RoutingState?>(routerChanged, static router => router is not null)
                 .SelectMany(static router => router!.CurrentViewModel),
             null);
         var viewContract = new StartWithObservable<string?>(

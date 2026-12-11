@@ -413,7 +413,7 @@ public class ViewModelViewHost : ReactiveViewController
 
             // Listen for property changes and rewire the inner subscription.
             // Single Where operator — no chain to fuse.
-            return new KeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
+            return new FusedKeepSignal<IReactivePropertyChangedEventArgs<IReactiveObject>>(
                 host.Changed,
                 static e => e.PropertyName == nameof(ViewContractObservable))
                 .Subscribe(new DelegateObserver<IReactivePropertyChangedEventArgs<IReactiveObject>>(
