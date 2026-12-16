@@ -17,7 +17,7 @@ jobs:
       actions: write # delete the per-OS coverage artifacts after the merge
       pull-requests: write # post the Snyk summary comment
       security-events: write # upload the CodeQL results
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@b0b7d3adde77638ea74da362abcaeda81acf11ed # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
     with:
       configuration: Release
       solutionFile: reactiveui.slnx
@@ -97,12 +97,12 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup .NET
-        uses: reactiveui/actions-common/.github/actions/dotnet-environment@b0b7d3adde77638ea74da362abcaeda81acf11ed # main
+        uses: reactiveui/actions-common/.github/actions/dotnet-environment@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
         with:
           solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
           install-workloads: 'true'
       - name: Build Apple examples
-        uses: reactiveui/actions-common/.github/actions/dotnet-build@b0b7d3adde77638ea74da362abcaeda81acf11ed # main
+        uses: reactiveui/actions-common/.github/actions/dotnet-build@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
         with:
           solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
 
@@ -116,6 +116,6 @@ jobs:
     permissions: {}
     steps:
       - name: Require every job
-        uses: reactiveui/actions-common/.github/actions/ci-result@b0b7d3adde77638ea74da362abcaeda81acf11ed # main
+        uses: reactiveui/actions-common/.github/actions/ci-result@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
         with:
           needs: ${{ toJSON(needs) }}
