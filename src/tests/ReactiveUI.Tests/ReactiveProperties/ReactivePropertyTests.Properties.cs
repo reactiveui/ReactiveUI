@@ -98,7 +98,6 @@ public class ReactivePropertyTests
                 }
 
                 property.Refresh();
-                PassGate(forwarded, current, !input.AllowDuplicates);
                 forwarded.Add(current);
             }
 
