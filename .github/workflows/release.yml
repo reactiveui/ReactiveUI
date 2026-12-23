@@ -92,6 +92,8 @@ jobs:
   create-release:
     permissions:
       contents: write
+      id-token: write # request the certificate that signs the package attestations
+      attestations: write # store the package attestations in the repository
     needs: [release, publish-nuget]
     uses: reactiveui/actions-common/.github/workflows/workflow-common-create-release.yml@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
     with:
