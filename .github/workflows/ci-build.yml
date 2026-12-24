@@ -17,15 +17,12 @@ jobs:
       actions: write # delete the per-OS coverage artifacts after the merge
       pull-requests: write # post the Snyk summary comment
       security-events: write # upload the CodeQL results
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@3846d410960797c0421f092f13c38c7e3fa8343b # main
     with:
       configuration: Release
       solutionFile: reactiveui.slnx
       productNamespacePrefix: ReactiveUI
       installWorkloads: true
-      # The .NET Apple SDK requires Xcode 27.2, which only the xcode-27 image carries.
-      macosRunner: xcode-27
-      xcodeVersion: '27.2'
       # Test only the test projects: the solution also builds the documentation example apps, which are not tests.
       testProjects: |
         tests/**/*.csproj
@@ -86,36 +83,16 @@ jobs:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  apple-examples:
-    runs-on: xcode-27
-    env:
-      # The .NET Apple SDK requires 27.2; this image defaults to 27.1.
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-      - name: Setup .NET
-        uses: reactiveui/actions-common/.github/actions/dotnet-environment@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
-        with:
-          solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
-          install-workloads: 'true'
-      - name: Build Apple examples
-        uses: reactiveui/actions-common/.github/actions/dotnet-build@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
-        with:
-          solution-file: examples/Documentation/Pages/platform-apple/platform-apple.csproj
-
   # The branch ruleset requires only this check. It waits for every other job and fails when any of them
   # failed or was cancelled, so skipped jobs and matrix legs count correctly and a new job needs no ruleset change.
   ci-result:
     name: ci-result
     if: always()
-    needs: [build, apple-examples]
+    needs: [build]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
       - name: Require every job
-        uses: reactiveui/actions-common/.github/actions/ci-result@7b6d4d8e912a0f5a1af799a0faeff0fe578e0b67 # main
+        uses: reactiveui/actions-common/.github/actions/ci-result@3846d410960797c0421f092f13c38c7e3fa8343b # main
         with:
           needs: ${{ toJSON(needs) }}
