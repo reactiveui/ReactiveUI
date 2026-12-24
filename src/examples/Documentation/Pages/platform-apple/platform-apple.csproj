@@ -1,8 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <AfterTargetFrameworkInferenceTargets>$(MSBuildThisFileDirectory)AppleSdk.props</AfterTargetFrameworkInferenceTargets>
-  </PropertyGroup>
-
   <!-- Apple targets are real device apps, not consoles: they replace most of what Documentation/Directory.Build.props
        assumes about a page project (single TFM net10.0, a console Main, NativeAOT publish). The iOS and macOS
        workloads exist only on Windows and macOS, so a Linux build compiles a placeholder instead. -->

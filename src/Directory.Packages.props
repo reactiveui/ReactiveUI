@@ -6,12 +6,12 @@
 
   <PropertyGroup Label="Shared Version Variables">
     <SplatVersion>23.1.0</SplatVersion>
-    <PrimitivesVersion>11.1.0</PrimitivesVersion>
+    <PrimitivesVersion>11.2.0</PrimitivesVersion>
     <BindingVersion>12.2.0</BindingVersion>
-    <TUnitVersion>1.91.0</TUnitVersion>
+    <TUnitVersion>1.95.10</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
-    <RoslynCommonAnalyzersVersion>5.6.1</RoslynCommonAnalyzersVersion>
+    <RoslynCommonAnalyzersVersion>5.6.2</RoslynCommonAnalyzersVersion>
     <XamarinAndroidXLifecycleLiveDataVersion>2.11.0.1</XamarinAndroidXLifecycleLiveDataVersion>
   </PropertyGroup>
 
@@ -98,7 +98,7 @@
     <PackageVersion Include="PerformanceSharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)"/>
     <PackageVersion Include="SecuritySharp.Analyzers" Version="$(RoslynCommonAnalyzersVersion)"/>
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364"/>
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0"/>
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0"/>
     <PackageVersion Include="PublicApiSharp.Analyzers" Version="2.2.0"/>
   </ItemGroup>
 
