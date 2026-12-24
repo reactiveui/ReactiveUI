@@ -39,6 +39,18 @@ namespace ReactiveUI.Reactive.Winforms
         public string? GetOrientation() { }
     }
     [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
+    public class ReactiveForm<TViewModel> : System.Windows.Forms.Form, ReactiveUI.Binding.Reactive.IViewFor<TViewModel> where TViewModel : class
+    {
+        public ReactiveForm() { }
+        object? ReactiveUI.Binding.Reactive.IViewFor.ViewModel { get; set; }
+        [System.ComponentModel.Bindable(true)]
+        [System.ComponentModel.Category("ReactiveUI")]
+        [System.ComponentModel.Description("The ViewModel.")]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public TViewModel? ViewModel { get; set; }
+        protected override void Dispose(bool disposing) { }
+    }
+    [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
     public class ReactiveUserControl<TViewModel> : System.Windows.Forms.UserControl, ReactiveUI.Binding.Reactive.IViewFor<TViewModel> where TViewModel : class
     {
         public ReactiveUserControl() { }
