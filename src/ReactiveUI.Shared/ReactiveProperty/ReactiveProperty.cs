@@ -428,7 +428,7 @@ public class ReactiveProperty<T> : ReactiveObject, IReactiveProperty<T>
             return;
         }
 
-        SetValue(_value);
+        _checkValidation.OnNext(_value);
         _valueRefereshed.OnNext(_value);
         this.RaisingPropertyChanged(nameof(Value));
     }

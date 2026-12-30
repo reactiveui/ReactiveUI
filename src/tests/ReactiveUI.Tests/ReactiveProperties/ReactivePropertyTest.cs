@@ -276,6 +276,43 @@ public class ReactivePropertyTest
         await Assert.That(collector).IsEquivalentTo([0, 0]);
     }
 
+    /// <summary>Verifies that refreshing notifies observers only once when duplicate values are allowed.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task Refresh_WithAllowDuplicateValues_NotifiesOnce()
+    {
+        using var rp = new ReactiveProperty<int>(0, Sequencer.Immediate, false, true);
+        var collector = new List<int>();
+        _ = rp.Subscribe(collector.Add);
+
+        rp.Value = 1;
+        rp.Value = 1;
+        rp.Refresh();
+
+        await Assert.That(collector).IsEquivalentTo([0, 1, 1, 1]);
+    }
+
+    /// <summary>Verifies that refreshing does not skip validation when duplicate values are allowed.</summary>
+    /// <returns>A task representing the asynchronous test.</returns>
+    [Test]
+    public async Task Refresh_WithAllowDuplicateValues_StillTriggersValidation()
+    {
+        using var rp = new ReactiveProperty<string>(null, Sequencer.Immediate, false, true)
+            .AddValidationError(static x => string.IsNullOrEmpty(x) ? ErrorLowerValue : null, true);
+
+        var collector = new List<string?>();
+        _ = rp.Subscribe(collector.Add);
+
+        await Assert.That(rp.HasErrors).IsFalse();
+        rp.Refresh();
+
+        const int ExpectedNotificationCount = 2;
+        await Assert.That(rp.HasErrors).IsTrue();
+        await Assert.That(collector.Count).IsEqualTo(ExpectedNotificationCount);
+        await Assert.That(collector[0]).IsNull();
+        await Assert.That(collector[1]).IsNull();
+    }
+
     /// <summary>Verifies that setting the value updates it and raises it to later subscribers.</summary>
     /// <returns>A task representing the asynchronous test.</returns>
     [Test]
