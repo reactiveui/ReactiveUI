@@ -71,7 +71,7 @@
   </ItemGroup>
 
   <ItemGroup Label="ReactiveUI Source Generators">
-    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0"/>
+    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="8.0.0"/>
   </ItemGroup>
 
   <ItemGroup Label="Rx Ecosystem">
