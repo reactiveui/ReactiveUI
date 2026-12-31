@@ -9,6 +9,8 @@ using ReactiveUI.Documentation.Todo;
 namespace ReactiveUI.Documentation.PlatformBlazor;
 
 /// <summary>A page-style component that shows a <see cref="TodoListViewModel"/> through <see cref="ReactiveComponentBase{T}"/>.</summary>
+/// <remarks>Blazor renders components itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 public sealed class TodoPageComponent : ReactiveComponentBase<TodoListViewModel>
 {
     /// <summary>

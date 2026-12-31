@@ -9,6 +9,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>One chip in the horizontal member strip: the member's initial in a circle.</summary>
+/// <remarks>A collection or table view creates its own cells, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("MemberChipCell")]
 public sealed class MemberChipCell : ReactiveCollectionViewCell<Member>
 {

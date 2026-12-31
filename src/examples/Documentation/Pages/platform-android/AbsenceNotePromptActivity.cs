@@ -12,6 +12,8 @@ namespace ReactiveUI.Documentation.PlatformAndroid;
 /// <see cref="AbsenceActivity"/> can start it with that base's own <c>ActivityResult</c> and
 /// <c>StartActivityForResultAsync</c> members rather than the AndroidX ones <see cref="MainActivity"/> already
 /// uses.</summary>
+/// <remarks>Android creates activities itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [Activity(Label = "Add a note")]
 public sealed class AbsenceNotePromptActivity : ReactiveActivity<AbsenceViewModel>
 {

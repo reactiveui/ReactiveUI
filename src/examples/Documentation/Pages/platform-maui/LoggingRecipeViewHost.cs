@@ -9,6 +9,8 @@ using ReactiveUI.Maui;
 namespace ReactiveUI.Documentation.PlatformMaui;
 
 /// <summary>A <see cref="ViewModelViewHost{TViewModel}"/> for <see cref="RecipeListViewModel"/> that counts each resolution.</summary>
+/// <remarks>RecipeListContentView is the generated view for RecipeListViewModel, and only one view per contract can be.</remarks>
+[ExcludeFromViewRegistration]
 [DebuggerDisplay("LoggingRecipeViewHost: {ResolutionCount} resolutions")]
 public sealed class LoggingRecipeViewHost : ViewModelViewHost<RecipeListViewModel>
 {

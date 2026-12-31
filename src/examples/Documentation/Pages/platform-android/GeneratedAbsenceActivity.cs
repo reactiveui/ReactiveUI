@@ -10,6 +10,8 @@ using SgAndroid = ReactiveUI.SourceGenerators.Android;
 namespace ReactiveUI.Documentation.PlatformAndroid;
 
 /// <summary>Shows compile-time Android view wire-up via <see cref="SgAndroid.WireUpControlsAttribute"/> without reflection.</summary>
+/// <remarks>Android creates activities itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [Activity(Label = "Report absence (SourceGen)")]
 [SgAndroid.WireUpControls]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]

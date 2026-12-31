@@ -8,5 +8,7 @@ using ReactiveUI.Maui;
 namespace ReactiveUI.Documentation.PlatformMaui;
 
 /// <summary>A row in the recipe list with a photo, using <see cref="ReactiveImageItemView{TViewModel}"/>.</summary>
+/// <remarks>RecipeSummaryView is the generated view for RecipeItem, and only one view per contract can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeImageRowView")]
 public sealed class RecipeImageRowView : ReactiveImageItemView<RecipeItem>;

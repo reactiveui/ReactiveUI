@@ -9,6 +9,8 @@ using ReactiveUI.Documentation.Todo;
 namespace ReactiveUI.Documentation.PlatformBlazor;
 
 /// <summary>A component whose <c>ViewModel</c> a DI container supplies through <c>[Inject]</c>, not a razor parameter.</summary>
+/// <remarks>Blazor renders components itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 public sealed class InjectedTodoComponent : ReactiveInjectableComponentBase<TodoListViewModel>
 {
     /// <summary>

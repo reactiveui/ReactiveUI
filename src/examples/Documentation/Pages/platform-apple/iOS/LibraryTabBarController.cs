@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>The app's root on iPhone: a catalog tab, a members tab, and a cover-paging tab.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("LibraryTabBarController")]
 public sealed class LibraryTabBarController : ReactiveTabBarController<LibraryShellViewModel>
 {

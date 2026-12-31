@@ -9,6 +9,8 @@ using ReactiveUI.AndroidX;
 namespace ReactiveUI.Documentation.PlatformAndroid;
 
 /// <summary>Shows one lesson in the timetable's <see cref="LessonsRecyclerAdapter"/>.</summary>
+/// <remarks>LessonDetailFragment is the generated view for LessonViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
 public sealed class LessonViewHolder : ReactiveRecyclerViewViewHolder<LessonViewModel>
 {

@@ -12,6 +12,8 @@ namespace ReactiveUI.Documentation.PlatformAndroid;
 /// the platform's plain <see cref="ReactiveActivity{TViewModel}"/> rather than
 /// <see cref="AndroidX.ReactiveAppCompatActivity{TViewModel}"/>, to keep that classic Activity/Fragment support
 /// demonstrated somewhere real.</summary>
+/// <remarks>Android creates activities itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [Activity(Label = "Report absence")]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
 public sealed class AbsenceActivity : ReactiveActivity<AbsenceViewModel>

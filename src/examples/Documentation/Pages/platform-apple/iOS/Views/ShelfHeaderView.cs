@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>The single section header above the book-cover grid, naming how many books it shows.</summary>
+/// <remarks>BookListViewController is the generated view for BookCatalogViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("ShelfHeaderView")]
 public sealed class ShelfHeaderView : ReactiveCollectionReusableView<BookCatalogViewModel>
 {

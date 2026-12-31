@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>One row in the on-loan board: a book's title.</summary>
+/// <remarks>A collection or table view creates its own cells, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("LoanedBookCell")]
 public sealed class LoanedBookCell : ReactiveTableViewCell<Book>
 {

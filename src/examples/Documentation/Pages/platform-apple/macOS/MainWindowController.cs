@@ -13,6 +13,8 @@ namespace ReactiveUI.Documentation.PlatformApple;
 /// <see cref="ReactiveWindowController{TViewModel}"/>, the <see cref="IViewFor{T}"/> form of the non-generic
 /// <see cref="ReactiveWindowController"/>, so it has a <c>ViewModel</c> and can use <c>WhenActivated</c>.
 /// </summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("MainWindowController")]
 public sealed class MainWindowController : ReactiveWindowController<LibraryShellViewModel>
 {

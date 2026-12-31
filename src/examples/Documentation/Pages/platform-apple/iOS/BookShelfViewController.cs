@@ -10,6 +10,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>The shelf tab: every book as a cover tile in a grid.</summary>
+/// <remarks>BookListViewController is the generated view for BookCatalogViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("BookShelfViewController")]
 public sealed class BookShelfViewController : ReactiveCollectionViewController<BookCatalogViewModel>
 {

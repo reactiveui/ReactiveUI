@@ -12,5 +12,7 @@ namespace ReactiveUI.Documentation.PlatformMaui;
 /// the current thread for a dispatcher as soon as it is built, so this type only appears in
 /// <see cref="TabbedPageAndMultiPageExamples"/>, which the page never runs headless.
 /// </summary>
+/// <remarks>RecipeListContentView is the generated view for RecipeListViewModel, and only one view per contract can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeTabbedPage")]
 public sealed class RecipeTabbedPage : ReactiveTabbedPage<RecipeListViewModel>;
