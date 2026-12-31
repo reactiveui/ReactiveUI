@@ -8,6 +8,8 @@ using AppKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>A star-rating control wrapping an <see cref="NSStepper"/> that binds two-way to <see cref="Book.Rating"/>.</summary>
+/// <remarks>BookDetailViewController is the generated view for Book, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("StarRatingControl {Stars}")]
 public sealed class StarRatingControl : ReactiveControl<Book>
 {

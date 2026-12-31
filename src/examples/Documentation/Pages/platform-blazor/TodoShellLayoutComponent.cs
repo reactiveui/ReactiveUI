@@ -12,6 +12,8 @@ namespace ReactiveUI.Documentation.PlatformBlazor;
 /// A layout that wraps every page of the to-do app and reacts to a <see cref="TodoListViewModel"/> of its own, such
 /// as a header that shows the remaining item count next to the page content.
 /// </summary>
+/// <remarks>Blazor renders components itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 public sealed class TodoShellLayoutComponent : ReactiveLayoutComponentBase<TodoListViewModel>
 {
     /// <summary>

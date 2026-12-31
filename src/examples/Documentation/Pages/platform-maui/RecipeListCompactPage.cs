@@ -11,5 +11,7 @@ namespace ReactiveUI.Documentation.PlatformMaui;
 /// A second view for <see cref="RecipeListViewModel"/>, registered under the "Compact" contract. A phone in landscape
 /// picks this one; the default view picks the other.
 /// </summary>
+/// <remarks>The compact layout answers the "Compact" contract.</remarks>
+[ViewContract("Compact")]
 [System.Diagnostics.DebuggerDisplay("RecipeListCompactPage")]
 public sealed class RecipeListCompactPage : ReactiveContentPage<RecipeListViewModel>;

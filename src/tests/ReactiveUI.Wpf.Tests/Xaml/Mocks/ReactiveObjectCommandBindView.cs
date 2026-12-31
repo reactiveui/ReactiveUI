@@ -9,6 +9,8 @@ using Image = System.Windows.Controls.Image;
 namespace ReactiveUI.Tests.Xaml.Mocks;
 
 /// <summary>A view for the reactive object and commands.</summary>
+/// <remarks>Kept out of the generated view lookup, which holds CommandBindView for this view model.</remarks>
+[ExcludeFromViewRegistration]
 public class ReactiveObjectCommandBindView : ReactiveObject, IViewFor<CommandBindViewModel>
 {
     /// <summary>Initializes a new instance of the <see cref="ReactiveObjectCommandBindView"/> class.</summary>

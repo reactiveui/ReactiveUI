@@ -6,4 +6,6 @@
 namespace ReactiveUI.Tests.WinUI.Mocks;
 
 /// <summary>A closed generic reactive page, the shape XAML documents are able to derive from.</summary>
+/// <remarks>Kept out of the generated view lookup, which holds PlainTestView for this view model.</remarks>
+[ExcludeFromViewRegistration]
 public partial class TestPage : ReactivePage<PlainTestViewModel>;

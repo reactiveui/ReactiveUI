@@ -7,12 +7,12 @@
   <PropertyGroup Label="Shared Version Variables">
     <SplatVersion>23.1.0</SplatVersion>
     <PrimitivesVersion>11.2.0</PrimitivesVersion>
-    <BindingVersion>12.2.0</BindingVersion>
-    <TUnitVersion>1.95.10</TUnitVersion>
+    <BindingVersion>13.0.0</BindingVersion>
+    <TUnitVersion>1.96.0</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
     <RoslynCommonAnalyzersVersion>5.6.2</RoslynCommonAnalyzersVersion>
-    <XamarinAndroidXLifecycleLiveDataVersion>2.11.0.1</XamarinAndroidXLifecycleLiveDataVersion>
+    <XamarinAndroidXLifecycleLiveDataVersion>2.11.1</XamarinAndroidXLifecycleLiveDataVersion>
   </PropertyGroup>
 
   <PropertyGroup Label="Framework-Aligned Versions">
@@ -71,7 +71,7 @@
   </ItemGroup>
 
   <ItemGroup Label="ReactiveUI Source Generators">
-    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0"/>
+    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="8.0.0"/>
   </ItemGroup>
 
   <ItemGroup Label="Rx Ecosystem">
@@ -134,6 +134,14 @@
   <ItemGroup Label="Platform - Android (AndroidX Lifecycle, aligned to 2.11.x)">
     <PackageVersion Include="Xamarin.AndroidX.Lifecycle.Process" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
     <PackageVersion Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <!-- Fragment and Preference bring these in transitively at an older version than Process and LiveData accept,
+         so restore fails with NU1608 unless the whole Lifecycle family is pinned to one version. -->
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.Runtime.Ktx.Android" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.ViewModel.Ktx" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
+    <PackageVersion Include="Xamarin.AndroidX.Lifecycle.ViewModelSavedState.Android" Version="$(XamarinAndroidXLifecycleLiveDataVersion)"/>
   </ItemGroup>
 
   <ItemGroup Label="Platform - Android (Fragment / Collection / SavedState / Preference)">

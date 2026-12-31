@@ -13,6 +13,8 @@ namespace ReactiveUI.Documentation.PlatformMaui;
 /// itself builds on. Like <see cref="RecipeTabbedPage"/>, it needs a dispatcher to construct, so
 /// <see cref="TabbedPageAndMultiPageExamples"/> never runs it headless.
 /// </summary>
+/// <remarks>RecipeListContentView is the generated view for RecipeListViewModel, and only one view per contract can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeMultiPage")]
 public sealed class RecipeMultiPage : ReactiveMultiPage<ContentPage, RecipeListViewModel>
 {

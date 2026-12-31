@@ -40,6 +40,8 @@ public static class FakeViewWithContract
     }
 
     /// <summary>The view with ContractA.</summary>
+    /// <remarks>Kept out of the generated view lookup, which holds View0 for this view model.</remarks>
+    [ExcludeFromViewRegistration]
     public sealed class ViewA : UserControl, IViewFor<MyViewModel>
     {
         /// <summary>Identifies the <see cref="ViewModel"/> dependency property.</summary>
@@ -58,6 +60,8 @@ public static class FakeViewWithContract
     }
 
     /// <summary>The view as ContractB.</summary>
+    /// <remarks>Kept out of the generated view lookup, which holds View0 for this view model.</remarks>
+    [ExcludeFromViewRegistration]
     public sealed class ViewB : UserControl, IViewFor<MyViewModel>
     {
         /// <summary>Identifies the <see cref="ViewModel"/> dependency property.</summary>

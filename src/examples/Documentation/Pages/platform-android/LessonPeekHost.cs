@@ -13,6 +13,8 @@ namespace ReactiveUI.Documentation.PlatformAndroid;
 /// bind callback: the caller reads <see cref="LayoutViewHost.View"/> itself once inflation finishes. The
 /// parameterless constructor is not shown here — it exists only for Android's Java-side activation path (designer
 /// tools and view recreation), not for code a real app writes.</summary>
+/// <remarks>LessonDetailFragment is the generated view for LessonViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
 public sealed class LessonPeekHost : ReactiveViewHost<LessonViewModel>
 {

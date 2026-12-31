@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>Pages through one <see cref="BookDetailViewController"/> per book, left to right.</summary>
+/// <remarks>BookListViewController is the generated view for BookCatalogViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("BookCoverPagerViewController")]
 public sealed class BookCoverPagerViewController : ReactivePageViewController<BookCatalogViewModel>, IUIPageViewControllerDataSource
 {

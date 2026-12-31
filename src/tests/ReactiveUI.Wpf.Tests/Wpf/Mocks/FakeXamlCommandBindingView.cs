@@ -9,6 +9,8 @@ using System.Windows.Controls;
 namespace ReactiveUI.Tests.Wpf.Mocks;
 
 /// <summary>A fake xaml command binding view.</summary>
+/// <remarks>Kept out of the generated view lookup, which holds CommandBindingView for this view model.</remarks>
+[ExcludeFromViewRegistration]
 public class FakeXamlCommandBindingView : Control, IViewFor<CommandBindingViewModel>
 {
     /// <summary>The view model property.</summary>

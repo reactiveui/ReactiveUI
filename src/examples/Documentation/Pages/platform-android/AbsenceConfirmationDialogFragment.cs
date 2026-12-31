@@ -8,6 +8,8 @@ using Android.OS;
 namespace ReactiveUI.Documentation.PlatformAndroid;
 
 /// <summary>Asks the user to confirm an absence, hosted as a modal <see cref="AndroidX.ReactiveDialogFragment{TViewModel}"/>.</summary>
+/// <remarks>LessonDetailFragment is the generated view for LessonViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
 public sealed class AbsenceConfirmationDialogFragment : AndroidX.ReactiveDialogFragment<LessonViewModel>
 {

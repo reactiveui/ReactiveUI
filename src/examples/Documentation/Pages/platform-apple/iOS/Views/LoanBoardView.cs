@@ -12,6 +12,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>A plain <see cref="ReactiveTableView{TViewModel}"/> hosted directly as a subview, listing books currently on loan.</summary>
+/// <remarks>BookListViewController is the generated view for BookCatalogViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("LoanBoardView")]
 public sealed class LoanBoardView : ReactiveTableView<BookCatalogViewModel>
 {

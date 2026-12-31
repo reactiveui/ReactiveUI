@@ -14,6 +14,8 @@ namespace ReactiveUI.Documentation.PlatformBlazor;
 /// <c>Service</c>; this example sets <see cref="ReactiveOwningComponentBase{T}.ViewModel"/> directly instead, because a
 /// console program has no DI-backed renderer to create that scope.
 /// </summary>
+/// <remarks>Blazor renders components itself, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 public sealed class TodoScopedComponent : ReactiveOwningComponentBase<TodoListViewModel>
 {
     /// <summary>

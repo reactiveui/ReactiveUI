@@ -8,5 +8,7 @@ using ReactiveUI.Maui;
 namespace ReactiveUI.Documentation.PlatformMaui;
 
 /// <summary>The recipe book's <see cref="ReactiveShell{TViewModel}"/> root.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeShell")]
 public sealed class RecipeShell : ReactiveShell<RecipeBookScreen>;

@@ -12,6 +12,8 @@ namespace ReactiveUI.Documentation.PlatformApple;
 /// <summary>A plain <see cref="ReactiveCollectionView{TViewModel}"/>: no collection view controller owns it, so
 /// <see cref="MembersPlaceholderViewController"/> hosts it directly as the members table's header, listing the same
 /// members as a horizontal strip of chips.</summary>
+/// <remarks>MembersPlaceholderViewController is the generated view for MembersViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("MemberChipStripView")]
 public sealed class MemberChipStripView : ReactiveCollectionView<MembersViewModel>
 {

@@ -8,5 +8,7 @@ using ReactiveUI.Maui;
 namespace ReactiveUI.Documentation.PlatformMaui;
 
 /// <summary>A <see cref="ReactiveTitleBar{TViewModel}"/> for the recipe book desktop window.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeTitleBar")]
 public sealed class RecipeTitleBar : ReactiveTitleBar<RecipeBookScreen>;

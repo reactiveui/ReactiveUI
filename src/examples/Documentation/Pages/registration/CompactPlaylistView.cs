@@ -6,6 +6,8 @@
 namespace ReactiveUI.Documentation.Registration;
 
 /// <summary>A one-line "now playing" strip for the playlist screen, shown under the "compact" contract.</summary>
+/// <remarks>The compact layout answers the "compact" contract.</remarks>
+[ViewContract("compact")]
 [System.Diagnostics.DebuggerDisplay("CompactPlaylistView ViewModel = {ViewModel}")]
 public sealed class CompactPlaylistView : IViewFor<PlaylistViewModel>
 {

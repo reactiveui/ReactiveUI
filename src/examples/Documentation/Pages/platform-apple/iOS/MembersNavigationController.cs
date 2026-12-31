@@ -6,6 +6,8 @@
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>Wraps <see cref="MembersPlaceholderViewController"/> in a navigation bar, its own <c>ViewModel</c> set once.</summary>
+/// <remarks>MembersPlaceholderViewController is the generated view for MembersViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("MembersNavigationController")]
 public sealed class MembersNavigationController : ReactiveNavigationController<MembersViewModel>
 {

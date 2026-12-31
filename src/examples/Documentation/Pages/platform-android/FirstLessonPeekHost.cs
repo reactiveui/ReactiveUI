@@ -12,6 +12,8 @@ namespace ReactiveUI.Documentation.PlatformAndroid;
 /// <summary>A one-line peek at the first lesson. Its label is wired by name through
 /// <see cref="ReactiveViewHostUnsafe{TViewModel}"/>'s reflection-based auto-wireup, so the constructor needs no
 /// <c>FindViewById</c> call. <see cref="LessonPeekHost"/> shows the same peek on the reflection-free base.</summary>
+/// <remarks>LessonDetailFragment is the generated view for LessonViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [RequiresUnreferencedCode("Wires PeekSubjectLabel by reflecting over this type's properties.")]
 [RequiresDynamicCode("Wires PeekSubjectLabel by reflecting over this type's properties.")]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]

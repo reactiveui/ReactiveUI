@@ -9,6 +9,8 @@ using CoreGraphics;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>One row in the catalog: title, author, and loan status. A real catalog would use a reactive table source instead.</summary>
+/// <remarks>BookDetailViewController is the generated view for Book, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("BookRowView")]
 public sealed class BookRowView : ReactiveView<Book>
 {

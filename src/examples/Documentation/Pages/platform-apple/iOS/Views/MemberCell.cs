@@ -9,6 +9,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>One row of the members table: a member's name, and the one cell that shows the six classic <c>IReactiveObject</c> members every reactive Apple type carries.</summary>
+/// <remarks>A collection or table view creates its own cells, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("MemberCell")]
 public sealed class MemberCell : ReactiveTableViewCell<Member>
 {

@@ -9,6 +9,8 @@ namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>A book's cover. This app has no bundled artwork, so a blank image stands in and the accessibility label
 /// carries the book's title instead.</summary>
+/// <remarks>BookDetailViewController is the generated view for Book, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("BookCoverImageView")]
 public sealed class BookCoverImageView : ReactiveImageView<Book>
 {

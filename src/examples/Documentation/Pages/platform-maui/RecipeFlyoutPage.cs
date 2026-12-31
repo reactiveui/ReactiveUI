@@ -8,5 +8,7 @@ using ReactiveUI.Maui;
 namespace ReactiveUI.Documentation.PlatformMaui;
 
 /// <summary>A <see cref="ReactiveFlyoutPage{TViewModel}"/> for the recipe book's flyout menu.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("RecipeFlyoutPage")]
 public sealed class RecipeFlyoutPage : ReactiveFlyoutPage<RecipeBookScreen>;

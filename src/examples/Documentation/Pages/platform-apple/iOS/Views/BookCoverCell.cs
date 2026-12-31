@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>One cover tile in the book-cover grid: title and loan status.</summary>
+/// <remarks>A collection or table view creates its own cells, so the generated view lookup leaves this one out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("BookCoverCell")]
 public sealed class BookCoverCell : ReactiveCollectionViewCell<Book>
 {

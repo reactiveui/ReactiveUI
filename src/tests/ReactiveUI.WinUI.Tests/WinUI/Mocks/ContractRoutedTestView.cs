@@ -6,6 +6,8 @@
 namespace ReactiveUI.Tests.WinUI.Mocks;
 
 /// <summary>The view registered for <see cref="RoutedTestViewModel"/> under a contract.</summary>
+/// <remarks>Kept out of the generated view lookup, which holds RoutedTestView for this view model.</remarks>
+[ExcludeFromViewRegistration]
 public class ContractRoutedTestView : IViewFor<RoutedTestViewModel>
 {
     /// <inheritdoc/>

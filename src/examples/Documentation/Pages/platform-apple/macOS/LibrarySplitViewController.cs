@@ -8,6 +8,8 @@ using AppKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>The window's content: the catalog as one split item, a <see cref="ViewModelViewHost"/> as the other.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("LibrarySplitViewController")]
 public sealed class LibrarySplitViewController : ReactiveSplitViewController<LibraryShellViewModel>
 {

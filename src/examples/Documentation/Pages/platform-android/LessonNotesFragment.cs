@@ -10,6 +10,8 @@ namespace ReactiveUI.Documentation.PlatformAndroid;
 /// <summary>Shows a revision note for a lesson, hosted as an <see cref="AndroidX.ReactiveFragment{TViewModel}"/>.
 /// Wires its own label with the two-argument, implicit-strategy overload of <c>WireUpControls</c>, rather than
 /// stating a strategy explicitly the way <see cref="LessonDetailFragment"/> does.</summary>
+/// <remarks>LessonDetailFragment is the generated view for LessonViewModel, and only one view can be.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("{ViewModel}")]
 public sealed class LessonNotesFragment : AndroidX.ReactiveFragment<LessonViewModel>
 {

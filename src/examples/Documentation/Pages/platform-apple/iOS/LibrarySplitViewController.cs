@@ -8,6 +8,8 @@ using UIKit;
 namespace ReactiveUI.Documentation.PlatformApple;
 
 /// <summary>The app's root on iPad: the catalog as the master column, a <see cref="ViewModelViewHost"/> as the detail.</summary>
+/// <remarks>The app builds this itself, so the generated view lookup leaves it out.</remarks>
+[ExcludeFromViewRegistration]
 [System.Diagnostics.DebuggerDisplay("LibrarySplitViewController")]
 public sealed class LibrarySplitViewController : ReactiveSplitViewController<LibraryShellViewModel>
 {
