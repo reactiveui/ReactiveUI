@@ -7,7 +7,7 @@
   <PropertyGroup Label="Shared Version Variables">
     <SplatVersion>23.1.0</SplatVersion>
     <PrimitivesVersion>11.2.0</PrimitivesVersion>
-    <BindingVersion>13.0.0</BindingVersion>
+    <BindingVersion>13.0.1</BindingVersion>
     <TUnitVersion>1.96.0</TUnitVersion>
     <!-- StyleSharp.Analyzers, PerformanceSharp.Analyzers and SecuritySharp.Analyzers ship from the
          same release pipeline and always share a version. -->
