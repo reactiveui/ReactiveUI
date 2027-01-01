@@ -17,7 +17,7 @@ jobs:
       actions: write # delete the per-OS coverage artifacts after the merge
       pull-requests: write # post the Snyk summary comment
       security-events: write # upload the CodeQL results
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@387aeab478fccb28ef339308e56341bc00b13cbb # main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-setup-and-build.yml@40bdea662c2cb7c9503b0834d13597ca8f6e3756 # main
     with:
       configuration: Release
       solutionFile: reactiveui.slnx
@@ -93,6 +93,6 @@ jobs:
     permissions: {}
     steps:
       - name: Require every job
-        uses: reactiveui/actions-common/.github/actions/ci-result@387aeab478fccb28ef339308e56341bc00b13cbb # main
+        uses: reactiveui/actions-common/.github/actions/ci-result@40bdea662c2cb7c9503b0834d13597ca8f6e3756 # main
         with:
           needs: ${{ toJSON(needs) }}
