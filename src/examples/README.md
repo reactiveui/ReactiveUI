@@ -5,6 +5,7 @@
 | `Documentation/Pages/<page>` | One console project per page of the ReactiveUI handbook. Each snippet on a page comes from its project. |
 | `Documentation/Common` | The apps the pages share: a to-do list backed by a store, and a GitHub repository search. Controls are console stand-ins for a button, text box, label and list. |
 | `ReactiveUI.Samples.*`, `ReactiveUI.Builder.*` | Complete apps for WPF, WinForms, MAUI and Blazor. |
+| [`SharedViewModel`](SharedViewModel/README.md) | A feedback form that shares one view model across WPF, WinForms, MAUI, Blazor and Terminal.Gui, with tests. |
 
 Every documentation project runs. Each example prints what it does, and the `// Output:` comment under it shows what it
 prints, so you can compare the two:
