@@ -38,6 +38,7 @@
     </When>
     <Otherwise>
       <PropertyGroup Label="Framework-Aligned Versions">
+        <AspNetVersion>10.0.16</AspNetVersion>
         <SystemTextJsonVersion>10.0.16</SystemTextJsonVersion>
         <MicrosoftExtensionsVersion>10.0.16</MicrosoftExtensionsVersion>
       </PropertyGroup>
@@ -111,6 +112,7 @@
     <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="11.0.1"/>
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)"/>
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="$(MicrosoftExtensionsVersion)"/>
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="$(MicrosoftExtensionsVersion)"/>
     <PackageVersion Include="System.Text.Json" Version="$(SystemTextJsonVersion)"/>
   </ItemGroup>
 
@@ -127,8 +129,13 @@
 
   <ItemGroup Label="Platform - Blazor / ASP.NET">
     <PackageVersion Include="Microsoft.AspNetCore.Components" Version="$(AspNetVersion)"/>
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16"/>
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16"/>
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="$(AspNetVersion)"/>
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(AspNetVersion)"/>
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="$(AspNetVersion)"/>
+  </ItemGroup>
+
+  <ItemGroup Label="Platform - Terminal (examples only)">
+    <PackageVersion Include="Terminal.Gui" Version="2.6.1-develop.71"/>
   </ItemGroup>
 
   <ItemGroup Label="Platform - Android (AndroidX Lifecycle, aligned to 2.11.x)">

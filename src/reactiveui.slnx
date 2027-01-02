@@ -17,6 +17,17 @@
         <Project Path="examples/ReactiveUI.Samples.Winforms/ReactiveUI.Samples.Winforms.csproj" />
         <Project Path="examples/ReactiveUI.Samples.Maui/ReactiveUI.Samples.Maui.csproj" />
     </Folder>
+    <Folder Name="/Examples/SharedViewModel/">
+        <Project Path="examples/SharedViewModel/SharedViewModel/SharedViewModel.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Blazor/SharedViewModel.Blazor.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Blazor.Server/SharedViewModel.Blazor.Server.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Blazor.Wasm/SharedViewModel.Blazor.Wasm.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Maui/SharedViewModel.Maui.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Terminal/SharedViewModel.Terminal.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Tests/SharedViewModel.Tests.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.WinForms/SharedViewModel.WinForms.csproj" />
+        <Project Path="examples/SharedViewModel/SharedViewModel.Wpf/SharedViewModel.Wpf.csproj" />
+    </Folder>
     <Folder Name="/Examples/Documentation/">
         <Project Path="examples/Documentation/Pages/collections/collections.csproj" />
         <Project Path="examples/Documentation/Pages/commands/commands.csproj" />

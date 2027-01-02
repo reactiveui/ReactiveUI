@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>SharedViewModel.Wpf.Program</StartupObject>
+    <TargetFrameworks>$(ReactiveUIWindowsTargets)</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <IsAotCompatible>false</IsAotCompatible>
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\ReactiveUI.Wpf.Reactive\ReactiveUI.Wpf.Reactive.csproj" />
+    <ProjectReference Include="..\SharedViewModel\SharedViewModel.csproj" />
+  </ItemGroup>
+</Project>

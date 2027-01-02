@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <!-- The root settings read this to add the test packages, so it comes before the import. -->
+    <IsTestProject Condition="$(MSBuildProjectName.EndsWith('.Tests'))">true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- Inherit the settings every example shares. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <PackageDescription>A feedback form that shares one ReactiveUI view model across several UI frameworks.</PackageDescription>
+  </PropertyGroup>
+
+  <!-- ReactiveShim.props imports namespaces and aliases for the library source. They do not reach an app that uses
+       the packages, so this example drops them. -->
+  <ItemGroup>
+    <Using Remove="@(Using)" />
+  </ItemGroup>
+
+  <!-- A project reference does not import ReactiveUI.Reactive's buildTransitive props, which a package reference
+       would, so the same namespaces are imported here. -->
+  <Import Project="$(MSBuildThisFileDirectory)../../ReactiveUI.Reactive/buildTransitive/ReactiveUI.Reactive.props" />
+
+  <ItemGroup>
+    <Using Include="ReactiveUI.Reactive" />
+  </ItemGroup>
+</Project>
